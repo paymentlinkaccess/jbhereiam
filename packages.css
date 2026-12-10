@@ -93,8 +93,12 @@ body{background:radial-gradient(ellipse at 50% 5%,#650019 0%,#190008 38%,#050205
 body:before{opacity:.25;background:repeating-linear-gradient(0deg,transparent 0 42px,rgba(255,25,67,.14) 43px 44px),radial-gradient(circle at 80% 20%,rgba(255,0,60,.35),transparent 45%);animation:none}
 .storefront{background:linear-gradient(90deg,rgba(255,0,51,.12),transparent 10%,transparent 90%,rgba(255,0,51,.12)),#080307;box-shadow:0 0 80px rgba(255,0,55,.25)}
 .hero{aspect-ratio:auto;min-height:370px;background:#140008;border-bottom:2px solid #ff1646}
-.hero img{position:absolute;inset:0;filter:grayscale(1) brightness(.3) contrast(1.3);opacity:.55}
-.hero:after{background:linear-gradient(180deg,rgba(20,0,7,.45),rgba(22,0,9,.55) 55%,#080307)}
+.hero{
+    aspect-ratio:16/9;
+    min-height:0;
+    background:#10291f;
+    border-bottom:2px solid #d4af37;
+}.hero:after{background:linear-gradient(180deg,rgba(20,0,7,.45),rgba(22,0,9,.55) 55%,#080307)}
 .exposed-masthead{position:relative;z-index:2;min-height:330px;padding:45px 16px 95px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .exposed-warning{padding:7px 13px;border:1px solid #ff365c;color:#ff708b;background:#1c000b;font:700 .64rem 'Space Mono',monospace;letter-spacing:.2em}
 .exposed-masthead h1{margin:18px 0 12px;font:clamp(4.2rem,17vw,7.6rem)/.85 Anton,sans-serif;letter-spacing:-.035em;color:#fff;text-shadow:0 5px 0 #430013,0 0 38px rgba(255,0,68,.5)}
