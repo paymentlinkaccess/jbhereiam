@@ -1085,3 +1085,76 @@ body::after { opacity: .18 !important; }
   body::before,
   body::after { animation: none !important; }
 }
+
+
+/* 2026-12-18 refinement: compact payment marks + readable package taglines */
+.payment-methods {
+  padding: 14px 10px 16px !important;
+}
+.payment-methods h2 {
+  margin: 0 0 10px !important;
+  font-size: clamp(.95rem, 3.8vw, 1.2rem) !important;
+  line-height: 1.15 !important;
+}
+.payment-logo-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 4px 8px !important;
+  max-width: 620px !important;
+}
+.payment-logo-row .pay {
+  min-height: 34px !important;
+  padding: 3px 2px !important;
+  gap: 4px !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: clamp(.78rem, 3.3vw, 1rem) !important;
+  text-shadow: 0 1px 5px #000 !important;
+}
+.payment-logo-row .pay-mark {
+  width: 19px !important;
+  height: 19px !important;
+  font-size: .85rem !important;
+}
+.payment-logo-row .apple-mark {
+  color: #fff !important;
+  font-size: .95rem !important;
+}
+.payment-logo-row .apple {
+  color: #fff !important;
+}
+.payment-logo-row .cashapp { color: #23df65 !important; }
+.payment-logo-row .venmo { color: #59b8ff !important; }
+.payment-logo-row .paypal { color: #dceaff !important; }
+.payment-logo-row .stripe { color: #c3baff !important; }
+.payment-logo-row .chime { color: #2ce0ad !important; }
+
+@media (max-width: 620px) {
+  .payment-methods {
+    padding: 13px 8px 15px !important;
+  }
+  .payment-logo-row {
+    gap: 2px 5px !important;
+  }
+  .payment-logo-row .pay {
+    min-height: 30px !important;
+    font-size: clamp(.72rem, 3vw, .9rem) !important;
+  }
+  .package-tagline {
+    font-family: "DM Sans", Arial, sans-serif !important;
+    font-style: italic !important;
+    font-weight: 700 !important;
+    font-size: clamp(.84rem, 3.5vw, .98rem) !important;
+    line-height: 1.3 !important;
+    letter-spacing: .025em !important;
+    color: #ffe6a0 !important;
+    text-shadow: 0 1px 5px #000 !important;
+    overflow-wrap: break-word !important;
+  }
+  .package-count {
+    font-size: clamp(.9rem, 3.8vw, 1.05rem) !important;
+    line-height: 1.28 !important;
+    letter-spacing: 0 !important;
+  }
+}
