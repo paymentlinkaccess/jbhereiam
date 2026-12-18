@@ -614,9 +614,10 @@ body::after{
 
 
 /* 2026-12-18: seven supplied payment logos in one aligned row */
-.payment-methods{padding:16px 10px 18px!important}
-.payment-logo-row{display:block!important;width:100%!important;max-width:100%!important;overflow:hidden!important}
-.payment-logo-row .payment-logos-image{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;max-height:56px!important;object-fit:contain!important;margin:0 auto!important}
+.payment-methods{padding:14px 18px 16px!important}
+.payment-logo-row{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:900px!important;margin:0 auto!important;overflow:visible!important}
+.payment-logo-row .payment-logos-image{display:block!important;width:100%!important;height:auto!important;max-width:900px!important;max-height:76px!important;object-fit:contain!important;margin:0 auto!important}
+@media(max-width:600px){.payment-methods{padding:12px 8px!important}.payment-logo-row .payment-logos-image{max-height:62px!important}}
 
 /* Shift package cards back left and keep every price/title inside its own column */
 .package-list{padding:10px 12px 12px 8px!important}
