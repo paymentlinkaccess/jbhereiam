@@ -137,3 +137,37 @@ body:before{opacity:.25;background:repeating-linear-gradient(0deg,transparent 0 
 .preview-tile span{position:absolute;inset:auto 0 0;padding:9px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:.75rem}
 .message-jb{text-align:center;padding:22px 18px 30px}
 .message-jb-button{display:inline-block;padding:14px 28px;border:1px solid #ff7a00;background:#160900;color:#fff;text-decoration:none;font-family:"Space Mono",monospace;letter-spacing:.12em;box-shadow:0 0 18px #702400}
+
+/* CHRISTMAS NAUGHTY LIST THEME */
+:root{--xmas-red:#e50935;--xmas-green:#087b42;--xmas-gold:#f6d36b}
+body{background:radial-gradient(ellipse at 50% 8%,#17452d 0%,#071a12 38%,#030806 82%)}
+.storefront{border-left:3px solid #d80d36;border-right:3px solid #087b42;box-shadow:0 0 22px #e5093566,0 0 28px #087b4266}
+.storefront:before{content:"";position:absolute;z-index:20;pointer-events:none;inset:0;border:5px dotted #f4d56a;box-shadow:inset 0 0 15px #f4d56a66;animation:lightTwinkle 1.7s ease-in-out infinite alternate}
+@keyframes lightTwinkle{0%{border-color:#e50935;filter:drop-shadow(0 0 4px #e50935)}50%{border-color:#f6d36b;filter:drop-shadow(0 0 7px #f6d36b)}100%{border-color:#087b42;filter:drop-shadow(0 0 5px #087b42)}}
+.hero{isolation:isolate;background:#07140d}
+.hero-background-video{position:absolute;z-index:-1;inset:-3%;width:106%;height:106%;object-fit:cover;filter:blur(15px) brightness(.32) saturate(.8);transform:scale(1.08)}
+.hero img{z-index:0;opacity:.24;filter:blur(5px) grayscale(.35)}
+.hero:after{z-index:1;background:linear-gradient(180deg,rgba(0,15,8,.3),rgba(0,12,7,.52) 55%,#06100a)}
+.exposed-warning{border-color:#f6d36b;color:#ffe7a0;background:#092417}
+.exposed-stamp{background:#b90b2d;box-shadow:6px 6px 0 #07532f}
+.hero-cta,.access-button,.daily-offer__button{background:linear-gradient(110deg,#a8082c,#e50935 48%,#087b42);border-color:#f6d36b}
+.mini-nav,.gallery-update{background:linear-gradient(90deg,#071b10,#143b25,#071b10);border-color:#d7b64e}
+.package-heading{background:radial-gradient(ellipse at center,#164b2b,transparent 72%);border-color:#d7b64e}
+.package-heading h1,.package-copy h2,.package-price{color:#ffe9b0;text-shadow:0 0 12px #d7b64e66}
+.package-card{border-color:#b68b37;background:linear-gradient(110deg,#12341f,#080d09 55%,#261019)}
+.package-preview{border-color:#b68b37}
+.public-previews{background:linear-gradient(180deg,#0d2b1a,#061009);border-color:#d7b64e}
+.public-previews h2{color:#ffe9b0}
+.naughty-list{padding:28px 16px 24px;text-align:center;background:radial-gradient(ellipse at top,#17472b,#080f0a 72%);border-top:1px solid #d6b34e;border-bottom:1px solid #a50c2d}
+.naughty-list header>p,.naughty-list header>span{font:700 .58rem 'Space Mono',monospace;letter-spacing:.18em;color:#f4d778}
+.naughty-list h2{margin:8px 0 7px;font:clamp(2rem,9vw,3rem)/.95 Anton,sans-serif;color:#fff}
+.naughty-list h2 em{display:block;color:#e51a42;font-style:normal;text-shadow:0 0 18px #e51a4280}
+.naughty-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:19px}
+.naughty-categories article{overflow:hidden;border:1px solid #d2b45c;background:#0a160e;box-shadow:0 0 13px #0b7b4255}
+.category-art{aspect-ratio:4/5;background:linear-gradient(135deg,#172c1c,#4a0b1c);position:relative;overflow:hidden}
+.category-art:before{content:"18+ • PREVIEW BLURRED";position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(130deg,#e5093533,#087b4244);backdrop-filter:blur(7px);font:700 .55rem 'Space Mono',monospace;letter-spacing:.08em;color:#fff}
+.category-one{background:radial-gradient(circle at 30% 35%,#9a3349,#11291b 65%)}
+.category-two{background:radial-gradient(circle at 70% 40%,#286746,#3a1020 70%)}
+.naughty-categories h3{padding:10px 5px 3px;font:1.25rem Anton,sans-serif;color:#ffe8a2;letter-spacing:.08em}
+.naughty-categories p{padding:0 5px 12px;color:#c9d8cb;font-size:.68rem}
+@media(prefers-reduced-motion:reduce){.storefront:before{animation:none}}
