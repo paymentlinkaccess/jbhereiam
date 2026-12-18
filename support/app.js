@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-const SUPABASE_URL="https://vvavsherdpabfdoskdfo.supabase.co";
-const SUPABASE_KEY="sb_publishable_tpRYqaEWPQEIHhDuM-7MEA_l5pb82Nx";
+const SUPABASE_URL="https://ujgcoezvgdwpjtitesrr.supabase.co";
+const SUPABASE_KEY="sb_publishable_8nMGDs0JQnnMr3XLlaQgSQ_iZG7AFH0";
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let chatId=null,customerEmail=null,poll=null;
