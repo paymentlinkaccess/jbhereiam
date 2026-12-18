@@ -1,39 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="64" viewBox="0 0 700 64" role="img" aria-label="Cash App, Venmo holiday mark, Venmo, Apple Pay, PayPal, Stripe and Chime">
-  <rect width="700" height="64" fill="none"/>
-  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">
-    <g transform="translate(0 0)">
-      <rect x="5" y="8" width="90" height="48" rx="8" fill="#fff"/>
-      <rect x="12" y="16" width="23" height="23" rx="6" fill="#00d632"/>
-      <text x="23.5" y="33" font-size="19" fill="#fff">$</text>
-      <text x="62" y="36" font-size="10.5" fill="#00a82d">Cash App</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="76" viewBox="0 0 900 76" role="img" aria-label="Cash App, Venmo, Apple Pay, PayPal, Stripe and Chime">
+  <title>Accepted payment methods</title>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <g transform="translate(12 12)">
+      <rect x="0" y="5" width="38" height="38" rx="10" fill="#00d632"/>
+      <text x="19" y="33" text-anchor="middle" font-size="30" fill="#ffffff">$</text>
+      <text x="47" y="32" font-size="22" fill="#00d632" letter-spacing="-1">Cash App</text>
     </g>
-    <g transform="translate(100 0)">
-      <rect x="5" y="8" width="90" height="48" rx="8" fill="#fff"/>
-      <path d="M25 17 L47 17 L42 42 L29 42 Z" fill="#008cff"/>
-      <path d="M33 15 C30 8 35 5 41 8 C45 11 43 15 40 18" fill="#d91c28"/>
-      <path d="M31 15 Q37 19 43 15" fill="none" stroke="#fff" stroke-width="2"/>
-      <text x="68" y="36" font-size="12" fill="#008cff">Venmo</text>
+    <g transform="translate(165 12)">
+      <text x="0" y="37" font-size="37" font-style="italic" fill="#3d95ce" letter-spacing="-2">Venmo</text>
     </g>
-    <g transform="translate(200 0)">
-      <rect x="5" y="8" width="90" height="48" rx="8" fill="#fff"/>
-      <text x="50" y="38" font-size="17" font-style="italic" fill="#3d95ce">Venmo</text>
+    <g transform="translate(310 12)">
+      <path d="M2 18 C2 8 13 3 21 10 C29 3 40 8 40 18 C40 30 30 43 21 40 C12 43 2 30 2 18Z" fill="#ffffff"/>
+      <text x="48" y="32" font-size="22" fill="#ffffff" letter-spacing="-1">Pay</text>
     </g>
-    <g transform="translate(300 0)">
-      <rect x="5" y="8" width="90" height="48" rx="8" fill="#fff"/>
-      <path d="M24 24 C25 16 34 14 39 20 C44 14 53 17 53 26 C53 35 46 43 39 40 C32 44 23 35 24 24 Z" fill="#111"/>
-      <text x="68" y="35" font-size="10.5" fill="#111">Pay</text>
+    <g transform="translate(465 12)">
+      <text x="0" y="37" font-size="32" font-style="italic" fill="#ffffff" letter-spacing="-2">PayPal</text>
     </g>
-    <g transform="translate(400 0)">
-      <rect x="5" y="8" width="90" height="48" rx="8" fill="#fff"/>
-      <text x="50" y="39" font-size="22" font-style="italic" fill="#003087">PayPal</text>
+    <g transform="translate(625 12)">
+      <text x="0" y="37" font-size="30" fill="#a99fff" letter-spacing="-1">stripe</text>
     </g>
-    <g transform="translate(500 0)">
-      <rect x="5" y="8" width="90" height="48" rx="8" fill="#635bff"/>
-      <text x="50" y="38" font-size="16" fill="#fff">stripe</text>
-    </g>
-    <g transform="translate(600 0)">
-      <rect x="5" y="8" width="90" height="48" rx="8" fill="#fff"/>
-      <text x="50" y="38" font-size="17" fill="#00a86b">Chime</text>
+    <g transform="translate(770 12)">
+      <text x="0" y="37" font-size="29" fill="#00c982" letter-spacing="-1">Chime</text>
     </g>
   </g>
 </svg>
