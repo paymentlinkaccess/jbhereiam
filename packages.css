@@ -530,3 +530,22 @@ body::after{
 @media(prefers-reduced-motion:reduce){
  body::before,body::after{animation:none}
 }
+
+
+/* Correct full-width hero image rendering */
+.hero-artwork{width:100%;aspect-ratio:auto;min-height:0}
+.hero-artwork-link,.hero-artwork img{width:100%;height:auto;display:block}
+.hero-artwork img{object-fit:contain}
+/* Prominent Message JB callout */
+.message-jb.message-jb-top{position:relative;z-index:25;padding:15px 14px 18px;text-align:center;background:linear-gradient(100deg,#25000b,#570014 48%,#190008);border-bottom:2px solid #f6d36b;box-shadow:0 0 28px #e5093566}
+.message-jb-top .message-jb-button{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;width:min(100%,470px);margin:auto;padding:15px 18px;border:2px solid #f6d36b;border-radius:9px;background:linear-gradient(100deg,#b9002c,#f01e45 55%,#087b42);color:#fff;text-decoration:none;font-family:"DM Sans",sans-serif;letter-spacing:.04em;box-shadow:0 0 12px #f01e45,0 0 28px #e5093577;animation:jbGlow 2s ease-in-out infinite alternate}
+.message-jb-eyebrow{width:100%;font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#ffe6a0}
+.message-jb-top .message-jb-button strong{font-size:clamp(1.2rem,5vw,1.7rem);letter-spacing:.08em;text-transform:uppercase}
+.message-jb-arrow{font-size:1.5rem;color:#ffe6a0}
+@keyframes jbGlow{from{box-shadow:0 0 9px #f01e45,0 0 20px #e5093555}to{box-shadow:0 0 18px #f6d36b,0 0 36px #e5093599}}
+/* Payment methods strip directly before packages */
+.payment-methods{padding:18px 12px 20px;text-align:center;background:linear-gradient(90deg,#071b12,#123c27,#071b12);border-top:1px solid #f6d36b;border-bottom:1px solid #f6d36b}
+.payment-methods h2{margin:0 0 13px;color:#ffe6a0;font-family:"DM Sans",sans-serif;font-size:clamp(.8rem,3vw,1rem);font-weight:800;letter-spacing:.08em}
+.payment-logo-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.payment-logo-row .pay{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 10px;border:1px solid #ffffff35;border-radius:7px;background:#fff;color:#17202a;font-family:"DM Sans",sans-serif;font-size:.78rem;font-weight:800;letter-spacing:-.02em;box-shadow:0 2px 8px #0006}
+.payment-logo-row .venmo{color:#008cff}.payment-logo-row .cashapp{color:#087b42}.payment-logo-row .paypal{color:#003087}.payment-logo-row .apple{color:#111}.payment-logo-row .stripe{color:#635bff}.payment-logo-row .chime{color:#007b55}
