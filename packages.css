@@ -454,3 +454,78 @@ linear-gradient(90deg,transparent 0 13px,#171717 13px 15px,transparent 15px) bot
  filter:brightness(1.12);
 }
 @media(prefers-reduced-motion:reduce){.package-buy .access-button{transition:none}}
+
+/* Snowfall across the full page — decorative and click-through */
+body{position:relative;isolation:isolate}
+body::before,body::after{
+ content:"";
+ position:fixed;inset:-120px 0 0;z-index:50;pointer-events:none;
+ background-repeat:repeat;
+ opacity:.52;
+ will-change:transform;
+}
+body::before{
+ background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='220' viewBox='0 0 180 220'%3E%3Cg fill='%23fff8e9' fill-opacity='.9' font-family='serif' font-size='17'%3E%3Ctext x='12' y='32'%3E❄%3C/text%3E%3Ctext x='108' y='92' font-size='11'%3E❄%3C/text%3E%3Ctext x='55' y='174' font-size='14'%3E❄%3C/text%3E%3C/g%3E%3C/svg%3E");
+ background-size:180px 220px;
+ animation:jbSnowFall 19s linear infinite;
+}
+body::after{
+ background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='300' viewBox='0 0 260 300'%3E%3Cg fill='%23dff5ff' fill-opacity='.8' font-family='serif' font-size='20'%3E%3Ctext x='48' y='70'%3E❅%3C/text%3E%3Ctext x='190' y='190' font-size='13'%3E❄%3C/text%3E%3Ctext x='120' y='270' font-size='16'%3E❅%3C/text%3E%3C/g%3E%3C/svg%3E");
+ background-size:260px 300px;
+ animation:jbSnowFall 29s linear infinite;
+ opacity:.34;
+}
+@keyframes jbSnowFall{from{transform:translate3d(0,-100px,0)}to{transform:translate3d(24px,100vh,0)}}
+/* Keep snow above the page but below interactive controls */
+.storefront{position:relative;z-index:1}
+.storefront a,.storefront button{position:relative;z-index:51}
+/* Cozy evergreen, cranberry and warm-gold art direction */
+.storefront{
+ background:
+  radial-gradient(ellipse at 50% 8%,rgba(18,93,55,.34),transparent 45%),
+  linear-gradient(180deg,#03170f 0%,#061d14 42%,#10060b 100%)!important;
+ box-shadow:0 0 85px rgba(13,95,57,.25)!important;
+}
+.hero{
+ border-bottom:2px solid #d9b65c!important;
+ box-shadow:0 8px 35px rgba(180,18,48,.2)!important;
+}
+.hero:after{
+ background:linear-gradient(180deg,rgba(2,15,10,.05) 25%,rgba(2,10,8,.78) 100%)!important;
+}
+.exposed-masthead:before{
+ content:"🎅";
+ position:absolute;top:8px;right:clamp(14px,5vw,34px);
+ font-size:clamp(2rem,7vw,3.3rem);
+ transform:rotate(15deg);
+ filter:drop-shadow(0 3px 6px #000);
+}
+.exposed-masthead .holiday-kicker{
+ color:#ffcf68!important;
+ text-shadow:0 2px 10px #8b122d!important;
+}
+.exposed-masthead h1 strong{
+ font-family:"Great Vibes",cursive!important;
+ font-size:clamp(4rem,13vw,7rem)!important;
+ font-weight:400!important;
+ letter-spacing:0!important;
+ line-height:1.08!important;
+ text-shadow:0 3px 0 #710d29,0 0 24px #ed174c77!important;
+}
+.message-jb-top .message-jb-button{
+ background:linear-gradient(110deg,#a90d30,#d51b42 55%,#075b37)!important;
+ border:2px solid #e8c66a!important;
+}
+.public-previews,.daily-offer{
+ background:linear-gradient(160deg,#082719,#06170f 65%,#180711)!important;
+ border-color:#d9b65c!important;
+}
+.package-heading{
+ background:radial-gradient(ellipse at center,rgba(20,105,61,.3),transparent 72%)!important;
+ border-color:#d9b65c!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body::before,body::after{animation:none}
+}
