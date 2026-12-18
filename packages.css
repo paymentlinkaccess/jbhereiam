@@ -277,3 +277,37 @@ linear-gradient(90deg,transparent 0 13px,#171717 13px 15px,transparent 15px) bot
 .naughty-list header>p{font-family:"Great Vibes",cursive!important;font-size:clamp(1.5rem,5vw,2rem)!important}
 .naughty-list:before{font-family:"DM Sans",sans-serif!important;font-size:.7rem!important;font-weight:800!important;letter-spacing:.09em!important;text-transform:uppercase!important}
 @media(prefers-reduced-motion:reduce){.storefront:before{animation:none}}
+
+/* Clean, elegant holiday headline — no blackletter, no novelty display faces */
+.exposed-masthead h1{
+  max-width:100%;margin:24px auto 18px!important;
+  font-family:"Playfair Display",Georgia,serif!important;
+  font-size:clamp(2.45rem,8.2vw,5.25rem)!important;
+  font-weight:800!important;line-height:1.06!important;
+  letter-spacing:-.035em!important;text-transform:uppercase;
+  color:#fff1cf!important;
+  text-shadow:0 3px 0 #75102a,0 0 24px #e51b4544!important;
+}
+.exposed-masthead h1 strong{
+  display:block;margin-top:3px;
+  font-family:"Playfair Display",Georgia,serif!important;
+  font-size:1em!important;font-weight:800!important;font-style:italic!important;
+  line-height:1.08!important;letter-spacing:-.025em!important;
+  color:#f12a50!important;text-transform:uppercase!important;
+  text-shadow:0 3px 0 #75102a,0 0 20px #e51b4544!important;
+}
+.holiday-kicker{
+  font-family:"Great Vibes",cursive!important;
+  font-size:clamp(1.65rem,5.5vw,2.5rem)!important;
+  line-height:1.2!important;letter-spacing:0!important;
+}
+.holiday-subline{
+  font-family:"DM Sans",sans-serif!important;
+  font-size:clamp(.72rem,2.4vw,.95rem)!important;
+  font-weight:800!important;letter-spacing:.12em!important;
+  line-height:1.5!important;text-transform:uppercase!important;
+}
+.exposed-stamp{font-family:"DM Sans",sans-serif!important;font-weight:800!important;letter-spacing:.1em!important}
+@media(max-width:430px){
+ .exposed-masthead h1{font-size:clamp(2.25rem,9vw,3.6rem)!important;letter-spacing:-.04em!important}
+}
