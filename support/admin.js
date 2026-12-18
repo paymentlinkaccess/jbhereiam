@@ -1,7 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const supabase=createClient("https://ujgcoezvgdwpjtitesrr.supabase.co","sb_publishable_8nMGDs0JQnnMr3XLlaQgSQ_iZG7AFH0");
 const $=id=>document.getElementById(id);let active=null,chats=[];
-const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'":"&#39;"}[c]));
+const safe=s=>String(s).replace(/[&<>"']/g,c=>{if(c==="&")return "&amp;";if(c==="<")return "&lt;";if(c===">")return "&gt;";if(c==='"')return "&quot;";return "&#39;";});
 async function call(action,extra={}){const {data,error}=await supabase.functions.invoke("jb-support",{body:{action,...extra}});if(error)throw error;if(data?.error)throw new Error(data.error);return data;}
 function show(){ $("login").hidden=true;$("inbox").hidden=false;refresh();}
 async function refresh(){try{const d=await call("admin_list");chats=d.chats||[];$("chatList").innerHTML=chats.length?chats.map(c=>'<button class="chatrow '+(c.id===active?"active":"")+'" data-id="'+c.id+'"><strong>'+safe(c.customer_email)+'</strong><small>'+safe(c.status.toUpperCase())+' · '+(c.ai_enabled?"AI ON":"AI OFF")+(c.needs_human?' · <span class="flag">NEEDS YOU</span>':'')+'</small></button>').join(""):'<p class="fine" style="padding:15px">No conversations yet.</p>';$("chatList").querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>openChat(b.dataset.id)));if(active&&!chats.some(c=>c.id===active)){active=null;$("empty").hidden=false;$("threadBody").hidden=true;}}catch(e){console.error(e);}}
