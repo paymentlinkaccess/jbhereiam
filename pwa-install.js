@@ -11,6 +11,11 @@
     });
   }
 
+  // Only show the install prompt inside a valid, unlocked package gallery.
+  // The gallery engine marks invalid package links before this script loads.
+  if (!document.body.classList.contains('gallery-page') ||
+      document.body.classList.contains('gallery-invalid')) return;
+
   const card = document.getElementById('jbInstallCard') || (() => {
     const node = document.createElement('aside');
     node.className = 'jb-install-card';
