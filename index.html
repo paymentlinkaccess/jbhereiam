@@ -13,7 +13,7 @@
 <body>
   <main class="storefront">
     <section class="hero" id="top"><div class="exposed-masthead"><span class="exposed-warning">● RESTRICTED // 18+</span><h1>JB <strong>EXPOSED</strong></h1><span class="exposed-stamp">CENSORED ◼ UNCOVER THE COLLECTION</span></div>
-      <img src="jb-main.png?v=20261002-1" alt="JB Exposed featured image">
+      <video class="hero-background-video" id="heroBackgroundVideo" autoplay muted loop playsinline aria-hidden="true"></video><img src="jb-main.png?v=20261002-1" alt="JB Exposed featured image">
       <a class="hero-cta" href="#packages">VIEW PACKAGES <span>↓</span></a>
     </section>
 
@@ -35,7 +35,7 @@
     </header>
 
     
-<section id="publicPreviews" class="public-previews"><header><h2>PREVIEWS</h2><p>A little look at what's inside.</p></header><div id="previewGrid" class="preview-grid"></div></section>
+<section class="naughty-list" id="naughtyList"><header><p>JB'S CHRISTMAS COLLECTION</p><h2>JB IS ON THE <em>NAUGHTY LIST</em></h2><span>THEMED COLLECTIONS • 18+ ONLY</span></header><div class="naughty-categories"><article><div class="category-art category-one"></div><h3>THROAT</h3><p>Private category preview</p></article><article><div class="category-art category-two"></div><h3>SMASHING</h3><p>Private category preview</p></article></div></section>\n<section id="publicPreviews" class="public-previews"><header><h2>PREVIEWS</h2><p>A little look at what's inside.</p></header><div id="previewGrid" class="preview-grid"></div></section>
 <section class="message-jb"><a href="https://jbhereiam.pages.dev/" class="message-jb-button">MESSAGE JB ↗</a></section>
 <section id="packageList" class="package-list"></section>
 
@@ -55,7 +55,7 @@ const db=createClient("https://ujgcoezvgdwpjtitesrr.supabase.co","sb_publishable
 (async()=>{const {data}=await db.from("jb_site_settings").select("settings").eq("id",1).maybeSingle();const s=data?.settings||{};
 const h=document.querySelector(".exposed-masthead h1");if(h&&s.headline)h.textContent=s.headline;
 const intro=document.querySelector(".exposed-masthead .exposed-stamp");if(intro&&s.intro)intro.textContent=s.intro;
-const hero=document.querySelector(".hero img");if(hero&&s.heroImage)hero.src=s.heroImage;
+const hero=document.querySelector(".hero img");if(hero&&s.heroImage)hero.src=s.heroImage;\nconst bgVideo=document.getElementById("heroBackgroundVideo");if(bgVideo&&s.backgroundVideoUrl){const source=document.createElement("source");source.src=s.backgroundVideoUrl;source.type="video/mp4";bgVideo.append(source);bgVideo.load();bgVideo.play().catch(()=>{});}
 const cta=document.querySelector(".hero-cta");if(cta&&s.buttonText)cta.innerHTML=s.buttonText+' <span>↓</span>';
 const {data:items}=await db.from("jb_preview_media").select("*").eq("visible",true).order("sort_order");const grid=document.getElementById("previewGrid");
 (items||[]).forEach(item=>{const {data:url}=db.storage.from("jb-previews").getPublicUrl(item.storage_path);const tile=document.createElement("div");tile.className="preview-tile"+(item.blurred?" blurred":"");const media=document.createElement(item.media_type==="video"?"video":"img");media.src=url.publicUrl;if(item.media_type==="video"){media.muted=true;media.playsInline=true;}else media.alt=item.title||"Preview";const label=document.createElement("span");label.textContent=item.title||"Preview";tile.append(media,label);grid.append(tile);});})().catch(e=>console.warn("JB page settings unavailable",e));
