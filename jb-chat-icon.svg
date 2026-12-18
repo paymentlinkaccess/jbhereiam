@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="406" viewBox="0 0 344 406" role="img" aria-labelledby="title">
+<title id="title">Phone with message bubble</title>
+<g fill="none" stroke="#050505" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="24" y="7" width="216" height="390" rx="38"/>
+  <path d="M26 51h212M26 321h212"/>
+  <rect x="105" y="26" width="45" height="9" rx="4.5" fill="#050505" stroke="none"/>
+  <circle cx="160" cy="30" r="4.5" fill="#050505" stroke="none"/>
+  <circle cx="132" cy="361" r="20"/>
+</g>
+<path d="M116 228 C84 186 99 135 151 108 C211 77 285 94 326 140 C361 179 347 227 309 253 C274 277 220 282 177 264 L90 298 Z" fill="#050505"/>
+<g fill="#fff"><rect x="171" y="174" width="23" height="23"/><rect x="222" y="174" width="23" height="23"/><rect x="273" y="174" width="23" height="23"/></g>
+</svg>
