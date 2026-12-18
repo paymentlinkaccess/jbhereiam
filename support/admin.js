@@ -3,6 +3,32 @@ const supabase=createClient("https://ujgcoezvgdwpjtitesrr.supabase.co","sb_publi
 const $=id=>document.getElementById(id);let active=null,chats=[],view="active";
 const safe=s=>String(s).replace(/[&<>"']/g,c=>{if(c==="&")return "&amp;";if(c==="<")return "&lt;";if(c===">")return "&gt;";if(c==='"')return "&quot;";return "&#39;";});
 async function call(action,extra={}){const {data,error}=await supabase.functions.invoke("jb-support",{body:{action,...extra}});if(error)throw error;if(data?.error)throw new Error(data.error);return data;}
+
+async function copyCustomerLink(value,label,button){
+  const status=$("shareLinkStatus");
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(value);
+    }else{
+      const field=document.createElement("textarea");
+      field.value=value;field.setAttribute("readonly","");
+      field.style.position="fixed";field.style.opacity="0";
+      document.body.appendChild(field);field.select();
+      const copied=document.execCommand("copy");field.remove();
+      if(!copied)throw new Error("Your browser blocked clipboard access. Please copy the URL manually.");
+    }
+    status.textContent=label+" copied. Paste it into your customer message.";
+    const original=button.dataset.originalText||button.textContent;
+    button.dataset.originalText=original;button.textContent="COPIED ✓";
+    window.setTimeout(()=>{button.textContent=original;},1800);
+  }catch(error){
+    status.textContent="Couldn't copy automatically. URL: "+value;
+  }
+}
+document.querySelectorAll("[data-copy-url]").forEach(button=>{
+  button.addEventListener("click",()=>copyCustomerLink(button.dataset.copyUrl,button.textContent.replace(/^COPY\s+/,"").replace(/\s+URL$/,""),button));
+});
+
 function show(){ $("login").hidden=true;$("inbox").hidden=false;refresh();loadKeywordRules().catch(e=>console.error(e));}
 async function refresh(){try{const d=await call(view==="active"?"admin_list":"admin_deleted_list");chats=d.chats||[];$("chatList").innerHTML=chats.length?chats.map(c=>'<button class="chatrow '+(c.id===active?"active":"")+'" data-id="'+c.id+'"><strong>'+safe(c.customer_name||c.customer_email||"Customer")+'</strong><small>'+safe(c.status.toUpperCase())+' · '+(c.ai_enabled?"AI ON":"AI OFF")+(c.needs_human?' · <span class="flag">NEEDS YOU</span>':'')+'</small></button>').join(""):'<p class="fine" style="padding:15px">No conversations yet.</p>';$("chatList").querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>openChat(b.dataset.id)));if(active&&!chats.some(c=>c.id===active)){active=null;$("empty").hidden=false;$("threadBody").hidden=true;}}catch(e){console.error(e);}}
 async function openChat(id){active=id;const c=chats.find(x=>x.id===id);if(!c)return;$("empty").hidden=true;$("threadBody").hidden=false;$("threadName").textContent=c.customer_name||c.customer_email||"Customer";$("threadMeta").textContent=(c.needs_human?"Flagged for owner review · ":"")+(c.status||"open").toUpperCase();$("aiToggle").textContent=c.ai_enabled?"AI on":"AI off";$("closeChat").textContent=c.status==="closed"?"Reopen":"Close";$("moveChat").hidden=false;$("moveChat").textContent=view==="active"?"Move to deleted":"Restore to inbox";$("moveChat").classList.toggle("danger",view==="active");const d=await call("admin_messages",{chat_id:id});$("threadMessages").innerHTML=(d.messages||[]).map(m=>'<div class="bubble '+safe(m.sender)+'"><span class="who">'+(m.sender==="customer"?"Customer":"JB")+'</span>'+safe(m.content)+'</div>').join("");$("threadMessages").scrollTop=$("threadMessages").scrollHeight;$("chatList").querySelectorAll("[data-id]").forEach(b=>b.classList.toggle("active",b.dataset.id===id));}
