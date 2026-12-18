@@ -145,8 +145,8 @@ body{background:radial-gradient(ellipse at 50% 8%,#17452d 0%,#071a12 38%,#030806
 .storefront:before{content:"";position:absolute;z-index:20;pointer-events:none;inset:0;border:5px dotted #f4d56a;box-shadow:inset 0 0 15px #f4d56a66;animation:lightTwinkle 1.7s ease-in-out infinite alternate}
 @keyframes lightTwinkle{0%{border-color:#e50935;filter:drop-shadow(0 0 4px #e50935)}50%{border-color:#f6d36b;filter:drop-shadow(0 0 7px #f6d36b)}100%{border-color:#087b42;filter:drop-shadow(0 0 5px #087b42)}}
 .hero{isolation:isolate;background:#07140d}
-.hero-background-video{position:absolute;z-index:-1;inset:-3%;width:106%;height:106%;object-fit:cover;filter:blur(15px) brightness(.32) saturate(.8);transform:scale(1.08)}
-.hero img{z-index:0;opacity:.24;filter:blur(5px) grayscale(.35)}
+.hero-background-video{position:absolute;z-index:0;inset:-3%;width:106%;height:106%;object-fit:cover;filter:blur(15px) brightness(.32) saturate(.8);transform:scale(1.08)}
+.hero img{z-index:1;opacity:.24;filter:blur(5px) grayscale(.35)}
 .hero:after{z-index:1;background:linear-gradient(180deg,rgba(0,15,8,.3),rgba(0,12,7,.52) 55%,#06100a)}
 .exposed-warning{border-color:#f6d36b;color:#ffe7a0;background:#092417}
 .exposed-stamp{background:#b90b2d;box-shadow:6px 6px 0 #07532f}
