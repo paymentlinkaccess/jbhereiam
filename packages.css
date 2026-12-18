@@ -1390,3 +1390,99 @@ body::after { opacity: .18 !important; }
   background:#fff !important;
   box-shadow:0 1px 4px #0008 !important;
 }
+
+
+/* 2026-12-18: ensure each package always shows its price and GET ACCESS action */
+@media (max-width: 620px) {
+  #packageList .package-card {
+    display: grid !important;
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, auto) auto !important;
+    grid-auto-flow: row !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    align-items: stretch !important;
+    align-content: start !important;
+  }
+  #packageList .package-card > .package-preview {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-height: 180px !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+  #packageList .package-card > .package-copy {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 17px 13px 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 10px !important;
+  }
+  #packageList .package-card > .package-buy {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    position: relative !important;
+    inset: auto !important;
+    z-index: 2 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(132px, 1fr) !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 76px !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 13px 14px !important;
+    overflow: visible !important;
+    border-top: 1px solid rgba(232,198,106,.65) !important;
+    background: linear-gradient(100deg,rgba(5,28,18,.98),rgba(35,8,16,.98)) !important;
+  }
+  #packageList .package-card > .package-buy .package-price {
+    display: block !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    color: #ffe6a0 !important;
+    font: 900 clamp(1.15rem,5vw,1.45rem)/1.15 "DM Sans",Arial,sans-serif !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+  }
+  #packageList .package-card > .package-buy .access-button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 52px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 13px 8px !important;
+    border: 2px solid #f6d36b !important;
+    border-radius: 11px !important;
+    background: linear-gradient(105deg,#b90932,#e51b45 62%,#087b42) !important;
+    color: #fff !important;
+    font: 900 1rem/1.1 "DM Sans",Arial,sans-serif !important;
+    letter-spacing: .045em !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    box-shadow: 0 3px 0 #4c071a,0 0 14px #e51b4555 !important;
+  }
+  #packageList .package-card > .package-buy .button-note {
+    display: none !important;
+  }
+}
