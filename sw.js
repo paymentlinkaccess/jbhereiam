@@ -6,6 +6,9 @@ const APP_SHELL = [
   '/package-config.js?v=20261218-1',
   '/packages-page.js?v=20261218-1',
   '/manifest.webmanifest',
+  '/pwa-install.js?v=20261218-1',
+  '/gallery.html',
+  '/daily.html',
   '/pwa-icon.svg',
   '/jb-christmas-hero.png'
 ];
