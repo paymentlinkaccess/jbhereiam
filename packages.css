@@ -239,3 +239,41 @@ filter:drop-shadow(0 0 4px #ffd65a);animation:holidayGlow 2.8s ease-in-out infin
 .exposed-stamp{font-family:"Bowlby One SC",sans-serif}
 .naughty-list:before{font-family:"Great Vibes",cursive;font-size:1.55rem;letter-spacing:.025em;text-transform:none}
 .package-heading h1:before{font-family:"Bowlby One SC",sans-serif}
+
+/* CHRISTMAS LIGHT STRAND — shaped bulbs, sockets, dark wire, alternating flash */
+.storefront{position:relative;border:0!important;box-shadow:none!important}
+.storefront:before{content:"";position:absolute;z-index:30;pointer-events:none;inset:0;
+border:0;box-shadow:none;filter:none;
+background:
+ radial-gradient(ellipse 3px 2px at 50% 0%,#252525 0 90%,transparent 100%) 0 8px/48px 18px repeat-x,
+ radial-gradient(ellipse 6px 10px at 50% 50%,#ff394d 0 55%,#d70d2c 70%,#690b20 86%,transparent 90%) 0 8px/48px 28px repeat-x,
+ radial-gradient(ellipse 6px 10px at 50% 50%,#37ff9b 0 55%,#08a65b 70%,#07512f 86%,transparent 90%) 24px 8px/48px 28px repeat-x,
+ linear-gradient(#181818,#181818) 0 9px/100% 2px no-repeat,
+ radial-gradient(ellipse 3px 2px at 50% 0%,#252525 0 90%,transparent 100%) 0 calc(100% - 8px)/48px 18px repeat-x,
+ radial-gradient(ellipse 6px 10px at 50% 50%,#ffd45b 0 55%,#e39a18 70%,#79500b 86%,transparent 90%) 0 calc(100% - 8px)/48px 28px repeat-x,
+ radial-gradient(ellipse 6px 10px at 50% 50%,#42baff 0 55%,#0876d1 70%,#073c70 86%,transparent 90%) 24px calc(100% - 8px)/48px 28px repeat-x,
+ linear-gradient(#181818,#181818) 0 calc(100% - 9px)/100% 2px no-repeat,
+ radial-gradient(ellipse 2px 3px at 0% 50%,#222 0 90%,transparent) 8px 0/18px 48px repeat-y,
+ radial-gradient(ellipse 10px 6px at 50% 50%,#ff394d 0 55%,#d70d2c 70%,#690b20 86%,transparent 90%) 8px 0/28px 48px repeat-y,
+ radial-gradient(ellipse 10px 6px at 50% 50%,#37ff9b 0 55%,#08a65b 70%,#07512f 86%,transparent 90%) 8px 24px/28px 48px repeat-y,
+ linear-gradient(90deg,#181818,#181818) 9px 0/2px 100% no-repeat,
+ radial-gradient(ellipse 2px 3px at 100% 50%,#222 0 90%,transparent) calc(100% - 8px) 0/18px 48px repeat-y,
+ radial-gradient(ellipse 10px 6px at 50% 50%,#ffd45b 0 55%,#e39a18 70%,#79500b 86%,transparent 90%) calc(100% - 8px) 0/28px 48px repeat-y,
+ radial-gradient(ellipse 10px 6px at 50% 50%,#42baff 0 55%,#0876d1 70%,#073c70 86%,transparent 90%) calc(100% - 8px) 24px/28px 48px repeat-y,
+ linear-gradient(90deg,#181818,#181818) calc(100% - 9px) 0/2px 100% no-repeat;
+animation:bulbBlink 1.35s steps(2,end) infinite alternate}
+.storefront:after{content:"";position:absolute;z-index:29;pointer-events:none;inset:0;border:0;
+background:
+linear-gradient(90deg,transparent 0 13px,#171717 13px 15px,transparent 15px) top/100% 2px no-repeat,
+linear-gradient(90deg,transparent 0 13px,#171717 13px 15px,transparent 15px) bottom/100% 2px no-repeat}
+@keyframes bulbBlink{0%,100%{opacity:1;filter:brightness(1.18) drop-shadow(0 0 5px #ffb52e)}50%{opacity:.78;filter:brightness(.78) drop-shadow(0 0 2px #38dfff)}}
+.exposed-masthead h1{font-family:"DM Sans",sans-serif!important;font-weight:900!important;font-size:clamp(2.7rem,9vw,5.6rem)!important;line-height:.98!important;letter-spacing:-.055em!important;text-transform:uppercase}
+.exposed-masthead h1 strong{display:block;font-family:"UnifrakturCook",serif!important;font-weight:700!important;font-size:clamp(4.2rem,14vw,8rem)!important;line-height:.95!important;letter-spacing:0!important;text-transform:none;color:#f21b49!important;text-shadow:0 4px 0 #790c27,0 0 22px #f21b4966!important}
+.holiday-kicker{font-family:"Great Vibes",cursive!important;font-size:clamp(1.35rem,4.8vw,2rem)!important;line-height:1.25!important;letter-spacing:.015em!important}
+.holiday-subline{font-family:"DM Sans",sans-serif!important;font-size:clamp(.85rem,2.8vw,1.1rem)!important;font-weight:800!important;letter-spacing:.12em!important;text-transform:uppercase!important;line-height:1.4!important}
+.exposed-stamp{font-family:"DM Sans",sans-serif!important;font-size:clamp(.68rem,2.3vw,.9rem)!important;font-weight:900!important;letter-spacing:.09em!important;transform:rotate(-1deg)!important}
+.naughty-list h2{font-family:"DM Sans",sans-serif!important;font-weight:900!important;letter-spacing:-.045em!important;line-height:.98!important}
+.naughty-list h2 em{font-family:"UnifrakturCook",serif!important;font-size:1.4em!important;font-style:normal!important;letter-spacing:0!important}
+.naughty-list header>p{font-family:"Great Vibes",cursive!important;font-size:clamp(1.5rem,5vw,2rem)!important}
+.naughty-list:before{font-family:"DM Sans",sans-serif!important;font-size:.7rem!important;font-weight:800!important;letter-spacing:.09em!important;text-transform:uppercase!important}
+@media(prefers-reduced-motion:reduce){.storefront:before{animation:none}}
