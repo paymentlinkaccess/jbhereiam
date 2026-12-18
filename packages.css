@@ -393,3 +393,14 @@ linear-gradient(90deg,transparent 0 13px,#171717 13px 15px,transparent 15px) bot
  to{filter:brightness(1.18);box-shadow:0 0 16px #36e88b66,0 0 22px #e51b4544,inset 0 0 10px #fff5}
 }
 @media(prefers-reduced-motion:reduce){.package-buy .access-button{animation:none}}
+
+/* Daily Feed membership title */
+.daily-offer h2{
+ text-transform:none!important;
+ font-family:"Playfair Display",Georgia,serif!important;
+ font-size:clamp(2.4rem,7vw,4.8rem)!important;
+ font-weight:800!important;
+ letter-spacing:-.025em!important;
+ line-height:1.05!important;
+}
+.daily-offer h2 em{font-style:italic!important}
