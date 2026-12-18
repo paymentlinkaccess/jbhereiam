@@ -25,9 +25,9 @@ def make_preview(source: Path, target: Path, video=False):
         image=image.resize((round(w*ratio),round(h*ratio)),Image.Resampling.LANCZOS)
         left=(image.width-520)//2; top=(image.height-650)//2
         image=image.crop((left,top,left+520,top+650))
-    image=ImageEnhance.Brightness(image).enhance(.68)
-    image=image.filter(ImageFilter.GaussianBlur(radius=23))
-    image.save(target,"WEBP",quality=62,method=6)
+    image=ImageEnhance.Brightness(image).enhance(.82)
+    image=image.filter(ImageFilter.GaussianBlur(radius=10))
+    image.save(target,"WEBP",quality=70,method=6)
     
 for index,source in enumerate(sorted((ROOT/"photos").glob("*")),1):
     if source.suffix.lower() not in {".jpg",".jpeg",".png",".webp"}: continue
