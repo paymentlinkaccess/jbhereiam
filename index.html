@@ -49,5 +49,16 @@
   </main>
   <script src="package-config.js?v=20261002-2"></script>
   <script src="packages-page.js?v=20261002-2"></script><script type="module" src="site-custom.js"></script>
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+const db=createClient("https://ujgcoezvgdwpjtitesrr.supabase.co","sb_publishable_8nMGDs0JQnnMr3XLlaQgSQ_iZG7AFH0");
+(async()=>{const {data}=await db.from("jb_site_settings").select("settings").eq("id",1).maybeSingle();const s=data?.settings||{};
+const h=document.querySelector(".exposed-masthead h1");if(h&&s.headline)h.textContent=s.headline;
+const intro=document.querySelector(".exposed-masthead .exposed-stamp");if(intro&&s.intro)intro.textContent=s.intro;
+const hero=document.querySelector(".hero img");if(hero&&s.heroImage)hero.src=s.heroImage;
+const cta=document.querySelector(".hero-cta");if(cta&&s.buttonText)cta.innerHTML=s.buttonText+' <span>↓</span>';
+const {data:items}=await db.from("jb_preview_media").select("*").eq("visible",true).order("sort_order");const grid=document.getElementById("previewGrid");
+(items||[]).forEach(item=>{const {data:url}=db.storage.from("jb-previews").getPublicUrl(item.storage_path);const tile=document.createElement("div");tile.className="preview-tile"+(item.blurred?" blurred":"");const media=document.createElement(item.media_type==="video"?"video":"img");media.src=url.publicUrl;if(item.media_type==="video"){media.muted=true;media.playsInline=true;}else media.alt=item.title||"Preview";const label=document.createElement("span");label.textContent=item.title||"Preview";tile.append(media,label);grid.append(tile);});})().catch(e=>console.warn("JB page settings unavailable",e));
+</script>
 </body>
 </html>
