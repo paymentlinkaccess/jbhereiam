@@ -311,3 +311,9 @@ linear-gradient(90deg,transparent 0 13px,#171717 13px 15px,transparent 15px) bot
 @media(max-width:430px){
  .exposed-masthead h1{font-size:clamp(2.25rem,9vw,3.6rem)!important;letter-spacing:-.04em!important}
 }
+
+/* Sentence/title case for the main Christmas headline */
+.exposed-masthead h1,
+.exposed-masthead h1 strong{
+  text-transform:none!important;
+}
