@@ -18,6 +18,28 @@ async function loadKeywordRules(){
 function clearKeywordForm(){$("keywordId").value="";$("keywordText").value="";$("keywordReply").value="";$("keywordNeedsHuman").checked=false;}
 $("keywordForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button[type="submit"]');b.disabled=true;try{await call("admin_keyword_save",{id:$("keywordId").value||null,keyword:$("keywordText").value,reply:$("keywordReply").value,needs_human:$("keywordNeedsHuman").checked,enabled:true});clearKeywordForm();await loadKeywordRules();}catch(err){alert(err.message||"Could not save keyword reply.");}finally{b.disabled=false;}});
 $("keywordCancel").addEventListener("click",clearKeywordForm);
+
+const VAPID_PUBLIC_KEY="BDcA3eDGdbMRZrNjpgGk1JpJy1RoFoOqIkF3Ymq5J9NlLeyNA6SrqzmCEvC8guk";
+function urlBase64ToUint8Array(base64String){const padding="=".repeat((4-base64String.length%4)%4);const base64=(base64String+padding).replace(/-/g,"+").replace(/_/g,"/");const raw=atob(base64);return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));}
+async function enablePush(){
+  const button=$("enableNotifications");
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){alert("Push notifications aren't supported by this browser. On iPhone, add JB Messaging to your Home Screen and open it there first.");return;}
+  button.disabled=true;button.textContent="Enabling…";
+  try{
+    const permission=await Notification.requestPermission();
+    if(permission!=="granted")throw new Error("Notifications are blocked. Allow them in your device settings and try again.");
+    const registration=await navigator.serviceWorker.register("./sw.js");
+    await navigator.serviceWorker.ready;
+    let subscription=await registration.pushManager.getSubscription();
+    if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
+    await call("admin_push_subscribe",{subscription:subscription.toJSON()});
+    await call("admin_push_test");
+    button.textContent="Notifications on";
+    alert("Notifications are enabled. A test alert has been sent.");
+  }catch(e){alert(e.message||"Unable to enable notifications.");button.textContent="Enable notifications";}
+  finally{button.disabled=false;}
+}
+$("enableNotifications").addEventListener("click",enablePush);
 $("refresh").addEventListener("click",refresh);$("logout").addEventListener("click",async()=>{await supabase.auth.signOut();$("inbox").hidden=true;$("login").hidden=false;});
 $("replyForm").addEventListener("submit",async e=>{e.preventDefault();if(!active)return;const content=$("replyText").value.trim();if(!content)return;$("replyText").value="";try{await call("send_message",{chat_id:active,content});await refresh();await openChat(active);}catch(err){alert(err.message);$("replyText").value=content;}});
 $("aiToggle").addEventListener("click",async()=>{const c=chats.find(x=>x.id===active);if(!c)return;await call("admin_update",{chat_id:active,ai_enabled:!c.ai_enabled,needs_human:!c.ai_enabled?false:true});await refresh();await openChat(active);});
