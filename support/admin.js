@@ -19,7 +19,7 @@ function clearKeywordForm(){$("keywordId").value="";$("keywordText").value="";$(
 $("keywordForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button[type="submit"]');b.disabled=true;try{await call("admin_keyword_save",{id:$("keywordId").value||null,keyword:$("keywordText").value,reply:$("keywordReply").value,needs_human:$("keywordNeedsHuman").checked,enabled:true});clearKeywordForm();await loadKeywordRules();}catch(err){alert(err.message||"Could not save keyword reply.");}finally{b.disabled=false;}});
 $("keywordCancel").addEventListener("click",clearKeywordForm);
 
-const VAPID_PUBLIC_KEY="BDcA3eDGdbMRZrNjpgGk1JpJy1RoFoOqIkF3Ymq5J9NlLeyNA6SrqzmCEvC9GK3eWGNnlstpepr_vPqJVGC8guk";
+const VAPID_PUBLIC_KEY="BLyYQiNXdPBhJV8XmaT6L30BWUTtBIhKl5d3775gmw4Svivs9rxH8DZKrvlHHJIqZRcSQV5Q4X4V6ZF3dGOHoP0";
 function urlBase64ToUint8Array(base64String){const padding="=".repeat((4-base64String.length%4)%4);const base64=(base64String+padding).replace(/-/g,"+").replace(/_/g,"/");const raw=atob(base64);return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));}
 async function enablePush(){
   const button=$("enableNotifications");
