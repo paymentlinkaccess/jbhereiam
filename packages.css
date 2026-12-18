@@ -317,3 +317,27 @@ linear-gradient(90deg,transparent 0 13px,#171717 13px 15px,transparent 15px) bot
 .exposed-masthead h1 strong{
   text-transform:none!important;
 }
+
+/* Readable Christmas Collection heading and previews CTA */
+.naughty-list header>p{
+ font-family:"Playfair Display",Georgia,serif!important;
+ font-size:clamp(1.2rem,4vw,1.8rem)!important;
+ font-weight:700!important;
+ letter-spacing:.025em!important;
+ line-height:1.25!important;
+ text-transform:none!important;
+}
+.holiday-kicker{text-transform:none!important}
+.preview-view-button{
+ display:inline-flex;align-items:center;justify-content:center;
+ margin:4px auto 20px;padding:12px 26px;
+ border:1px solid #f6d36b;border-radius:2px;
+ background:linear-gradient(110deg,#a90b32,#e51b45 55%,#075b37);
+ color:#fff4d4;text-decoration:none;
+ font:800 .82rem "DM Sans",sans-serif;
+ letter-spacing:.12em;text-transform:uppercase;
+ box-shadow:0 0 18px #e51b4544;
+ transition:filter .2s ease,transform .2s ease;
+}
+.preview-view-button:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.public-previews p{margin:8px 0 10px!important}
