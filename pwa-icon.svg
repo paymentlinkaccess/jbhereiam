@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b6735"/><stop offset="1" stop-color="#031b12"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f22b4c"/><stop offset="1" stop-color="#a5082c"/></linearGradient></defs>
+<rect width="512" height="512" rx="108" fill="url(#g)"/><rect x="22" y="22" width="468" height="468" rx="90" fill="none" stroke="#f2d47c" stroke-width="12"/>
+<path d="M105 350 158 145h56l44 133 43-133h56l53 205h-64l-22-112-38 112h-57l-39-112-23 112z" fill="#fff0c7" opacity=".0"/>
+<text x="256" y="314" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="210" fill="#fff0c7">JB</text>
+<path d="M330 77c34 4 65 28 75 58-31-4-58 5-78 26-3-31-1-59 3-84z" fill="url(#r)" stroke="#fff0c7" stroke-width="9" stroke-linejoin="round"/>
+<path d="M328 146c-7 8-10 17-10 27 20-9 38-9 56-2-9-15-25-24-46-25z" fill="#fff"/>
+<circle cx="407" cy="160" r="15" fill="#fff0c7"/>
+<path d="M115 385h282" stroke="#f2d47c" stroke-width="12" stroke-linecap="round"/>
+<text x="256" y="440" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="34" letter-spacing="7" fill="#fff0c7">NAUGHTY LIST</text>
+</svg>
