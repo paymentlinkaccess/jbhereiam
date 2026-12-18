@@ -2,3 +2,16 @@
 @media(max-width:760px){.inboxgrid{grid-template-columns:1fr;height:auto;min-height:0}.chatlist{max-height:210px}.thread{min-height:calc(100dvh - 370px);height:560px}.threadhead{align-items:flex-start;flex-direction:column}.ownerbar h1{font-size:25px}.back{font-size:10px}.owner .shell{padding-top:10px}}
 
 .chat-tabs{display:flex;gap:7px;margin:0 0 12px}.chat-tab{border:1px solid #344052;background:#121b28;color:#9eafc4;border-radius:999px;padding:8px 14px;font:600 11px -apple-system,BlinkMacSystemFont,'Inter',sans-serif;cursor:pointer}.chat-tab.selected{background:#18395b;border-color:#287fd1;color:#dceeff}.danger{border-color:#70404a!important;color:#ffb4bf!important}.danger:hover{background:#45212b!important}
+
+.share-links{margin:0 0 14px;padding:16px;border:1px solid #344a64;border-radius:18px;background:linear-gradient(135deg,#152436,#101925)}
+.share-links-head h2{margin:5px 0;font-size:20px;color:#f2f6fc}
+.share-links-head .fine{margin:4px 0 12px}
+.share-link-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.share-link-item{display:flex;flex-direction:column;justify-content:space-between;gap:13px;padding:13px;border:1px solid #344052;border-radius:14px;background:#0c1420}
+.share-link-item strong,.share-link-item small{display:block}
+.share-link-item strong{font-size:13px;color:#fff}
+.share-link-item small{margin-top:5px;font-size:11px;line-height:1.45;color:#9eafc4}
+.share-link-item .primary{width:100%;height:auto;min-height:42px;padding:10px 11px;font-size:10px;letter-spacing:.04em}
+.share-link-status{min-height:16px;margin:10px 0 0;color:#a7e9c2;font-size:12px}
+@media(max-width:760px){.share-link-grid{grid-template-columns:1fr}.share-link-item{flex-direction:row;align-items:center}.share-link-item>div{flex:1}.share-link-item .primary{width:auto;max-width:48%;}}
+@media(max-width:390px){.share-link-item{align-items:stretch;flex-direction:column}.share-link-item .primary{max-width:none;width:100%}}
