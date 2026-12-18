@@ -341,3 +341,55 @@ linear-gradient(90deg,transparent 0 13px,#171717 13px 15px,transparent 15px) bot
 }
 .preview-view-button:hover{filter:brightness(1.15);transform:translateY(-2px)}
 .public-previews p{margin:8px 0 10px!important}
+
+/* Holiday contact button at the very top */
+.message-jb-top{
+ position:relative;z-index:8;
+ display:flex;justify-content:center;align-items:center;
+ padding:22px 18px 16px;
+ background:linear-gradient(180deg,#06170e,#0b2818);
+ border-bottom:1px solid rgba(246,211,107,.65);
+}
+.message-jb-top .message-jb-button{
+ position:relative;display:inline-flex;align-items:center;justify-content:center;
+ min-width:210px;padding:14px 32px;
+ border:2px solid #d9b85d;border-radius:999px;
+ background:linear-gradient(110deg,#141a30,#080d19 65%,#132b20);
+ color:#ffe7ad;text-decoration:none;
+ font:800 .9rem "DM Sans",sans-serif;letter-spacing:.12em;
+ text-transform:uppercase;
+ box-shadow:0 5px 0 #350817,0 0 18px #e51b4555,inset 0 0 14px #ffffff12;
+}
+.message-jb-top .message-jb-button::before{
+ content:"";position:absolute;right:15px;top:-25px;width:43px;height:34px;
+ background:linear-gradient(145deg,#ff4057,#b6002c);
+ clip-path:polygon(0 100%,18% 54%,48% 0,70% 22%,100% 100%);
+ filter:drop-shadow(0 2px 2px #080808);
+ transform:rotate(9deg);
+}
+.message-jb-top .message-jb-button::after{
+ content:"";position:absolute;right:7px;top:-5px;width:53px;height:10px;
+ border-radius:9px;background:#fff0dc;
+ box-shadow:0 0 0 1px #d9c7b6,35px -22px 0 -1px #fff0dc;
+ transform:rotate(9deg);
+}
+.message-jb-top .message-jb-button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+/* Package access buttons framed by colorful Christmas bulbs */
+.package-buy .access-button{
+ position:relative;display:inline-flex;align-items:center;justify-content:center;
+ min-width:82px;margin:9px 2px 5px;padding:9px 10px;
+ border:7px solid transparent;border-radius:15px;
+ background:
+   linear-gradient(110deg,#a70b2d,#e51b45 52%,#087b42) padding-box,
+   repeating-radial-gradient(circle at 5px 5px,#fff1a8 0 1.5px,#ff3656 2px 4px,#173d27 4.8px 6px,#35e889 6.5px 8px,#12301f 8.8px 10px) border-box;
+ color:#fff4d5;text-decoration:none;
+ font:800 .62rem "DM Sans",sans-serif;letter-spacing:.07em;
+ text-shadow:0 1px 2px #3a0010;
+ box-shadow:0 0 12px #e51b4555,inset 0 0 9px #fff3;
+ animation:holidayButtonGlow 2.8s ease-in-out infinite alternate;
+}
+@keyframes holidayButtonGlow{
+ from{filter:brightness(.92);box-shadow:0 0 7px #e51b4544,inset 0 0 8px #fff2}
+ to{filter:brightness(1.18);box-shadow:0 0 16px #36e88b66,0 0 22px #e51b4544,inset 0 0 10px #fff5}
+}
+@media(prefers-reduced-motion:reduce){.package-buy .access-button{animation:none}}
