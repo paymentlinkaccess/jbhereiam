@@ -204,3 +204,28 @@ filter:drop-shadow(0 0 4px #ffd65a);animation:holidayGlow 2.8s ease-in-out infin
 .naughty-list h2{font-size:clamp(2.2rem,9vw,3.2rem);text-shadow:0 3px #760b25}
 .naughty-list h2 em{color:#f22b50}
 @media(prefers-reduced-motion:reduce){.storefront:before{animation:none}}
+
+/* HOLIDAY TYPE DIRECTION — expressive display, editorial serif, playful script */
+.exposed-masthead h1,
+.package-heading h1,
+.naughty-list h2,
+.daily-offer h2{font-family:"Bowlby One SC",sans-serif;letter-spacing:.015em}
+.exposed-masthead h1{font-size:clamp(3.5rem,16vw,6.7rem);line-height:.82;letter-spacing:-.025em;text-shadow:0 5px 0 #75102a,0 0 24px #e51b4588}
+.exposed-masthead h1 strong{font-family:"Bowlby One SC",sans-serif;font-size:1.06em;letter-spacing:-.035em;line-height:.9}
+.holiday-kicker{font-family:"Berkshire Swash",cursive;font-size:clamp(1.15rem,5vw,1.65rem);font-weight:400;letter-spacing:.04em;text-transform:none;color:#ffe5a0;text-shadow:0 2px 0 #6e1026,0 0 16px #e51b4588}
+.exposed-stamp{font-family:"Bowlby One SC",sans-serif;font-size:clamp(.72rem,3.2vw,.95rem);letter-spacing:.035em;text-transform:uppercase}
+.holiday-subline{font-family:"Berkshire Swash",cursive;font-size:clamp(1rem,4.5vw,1.3rem);font-weight:400;letter-spacing:.03em;text-transform:none}
+.hero-cta{font-family:"Bowlby One SC",sans-serif;letter-spacing:.08em;font-size:.72rem}
+.mini-nav,.gallery-update__live,.gallery-update__time,.gallery-update__details,.package-heading p,.naughty-list header>span,.naughty-list:before,.checkout-note,.store-footer{font-family:"DM Sans",sans-serif;font-weight:800;letter-spacing:.13em}
+.package-heading h1{font-size:0;letter-spacing:.015em}
+.package-heading h1:before,.package-heading h1:after{font-family:"Bowlby One SC",sans-serif;font-size:clamp(2rem,9vw,3.25rem);letter-spacing:.015em}
+.naughty-list header>p{font-family:"Berkshire Swash",cursive;font-size:1.3rem;font-weight:400;letter-spacing:.03em;text-transform:none}
+.naughty-list h2{font-size:clamp(2.3rem,9.8vw,3.5rem);line-height:.94;letter-spacing:-.025em}
+.naughty-list h2 em{font-family:"Bowlby One SC",sans-serif;font-style:normal;letter-spacing:-.035em}
+.naughty-categories h3{font-family:"Bowlby One SC",sans-serif;font-size:1.25rem;letter-spacing:.04em}
+.package-copy h2{font-family:"Bodoni Moda",serif;font-weight:800;letter-spacing:-.025em}
+.package-price{font-family:"Bowlby One SC",sans-serif}
+.access-button,.daily-offer__button{font-family:"DM Sans",sans-serif;font-weight:800;letter-spacing:.09em}
+.daily-offer h2{font-size:clamp(2.5rem,10vw,4.4rem)}
+.daily-offer__tag,.daily-offer p,.daily-offer__secondary,.daily-offer small{font-family:"DM Sans",sans-serif;font-weight:700;letter-spacing:.1em}
+@media(max-width:430px){.exposed-masthead h1{font-size:clamp(3.3rem,15vw,5.2rem)}}
