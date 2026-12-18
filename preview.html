@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="packages.css?v=20261218-preview-page1">
+  <link rel="stylesheet" href="packages.css?v=20261218-preview-page2">
   <style>
     .preview-page{max-width:1040px;margin:0 auto;padding:30px 18px 54px}
     .preview-page-head{text-align:center;padding:22px 10px 26px;border-bottom:1px solid #cba84b}
@@ -20,15 +20,15 @@
     .preview-page-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;text-decoration:none;font:800 .75rem 'DM Sans',sans-serif;letter-spacing:.08em;border:1px solid #e1bf5b}
     .preview-back{color:#ffe9b0;background:#102b1b}
     .preview-shop{color:#fff;background:linear-gradient(110deg,#a90b32,#e51b45 55%,#075b37)}
-    .preview-page .preview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:24px}
+    .preview-page .preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:24px}
     @media(min-width:640px){.preview-page .preview-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
     @media(min-width:900px){.preview-page .preview-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-    .preview-page .preview-tile{aspect-ratio:4/5;border:1px solid #c6a34c;box-shadow:0 5px 20px #0008}
-    .preview-page .preview-tile img,.preview-page .preview-tile video{filter:blur(15px) brightness(.72) saturate(.8);transform:scale(1.13);pointer-events:none}
-    .preview-page .preview-tile span{z-index:2;text-align:left;color:#fff4d8;font:700 .68rem 'Space Mono',monospace;letter-spacing:.06em}
+    .preview-page .preview-tile{position:relative;overflow:hidden;aspect-ratio:4/5;border:1px solid #c6a34c;border-radius:8px;background:#100b08;box-shadow:0 5px 20px #0008}
+    .preview-page .preview-tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
+    .preview-page .preview-tile span{position:absolute;z-index:2;inset:auto 0 0;padding:10px 9px;text-align:left;color:#fff4d8;background:linear-gradient(transparent,#07150de8);font:700 .65rem 'Space Mono',monospace;letter-spacing:.06em}
     .preview-page .preview-tile:after{content:'18+  •  BLURRED PREVIEW';position:absolute;z-index:1;left:7px;right:7px;top:45%;transform:translateY(-50%);padding:8px 4px;text-align:center;color:#fff;background:#07150dcc;border:1px solid #f0d37c88;font:700 .55rem 'Space Mono',monospace;letter-spacing:.06em}
     .preview-status{grid-column:1/-1;text-align:center;padding:32px 15px;color:#f4dfb4;border:1px dashed #b99549;background:#07150d}
-    .preview-count{text-align:center;color:#d9c49a;font: .65rem 'Space Mono',monospace;letter-spacing:.12em;margin-top:18px}
+    .preview-count{text-align:center;color:#d9c49a;font:.65rem 'Space Mono',monospace;letter-spacing:.12em;margin-top:18px}
     @media(max-width:380px){.preview-page{padding-left:12px;padding-right:12px}.preview-page .preview-grid{gap:9px}}
   </style>
 </head>
@@ -37,7 +37,7 @@
     <header class="preview-page-head">
       <div class="preview-page-kicker">JB'S NAUGHTY LIST • PRIVATE COLLECTION</div>
       <h1>TAKE A SNEAK PEEK</h1>
-      <p>Browse the collection previews. Every image and video is intentionally blurred to protect the private content.</p>
+      <p>Browse the collection previews. These thumbnails are permanently blurred versions of the photos and video frames.</p>
       <nav class="preview-page-actions" aria-label="Preview navigation">
         <a class="preview-back" href="index.html#packages">← BACK TO PACKAGES</a>
         <a class="preview-shop" href="index.html#packages">VIEW PACKAGES →</a>
@@ -48,39 +48,26 @@
       <div id="previewCount" class="preview-count"></div>
     </section>
   </main>
-  <script type="module">
-    import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
-    const db=createClient("https://ujgcoezvgdwpjtitesrr.supabase.co","sb_publishable_8nMGDs0JQnnMr3XLlaQgSQ_iZG7AFH0");
+  <script>
     const grid=document.getElementById("previewGrid");
     const count=document.getElementById("previewCount");
-    const safeLabel=value=>String(value||"Collection preview").replace(/18\\s*\\+\\s*[•·-]?\\s*/gi,"").trim()||"Collection preview";
-    try{
-      const {data:items,error}=await db.from("jb_preview_media").select("storage_path,media_type,title,sort_order,visible").eq("visible",true).order("sort_order");
-      if(error) throw error;
-      grid.replaceChildren();
-      if(!items||!items.length){
-        const empty=document.createElement("div");empty.className="preview-status";empty.textContent="Previews are being prepared. Please check back soon.";grid.append(empty);
-      }else{
+    fetch("preview-manifest.json?v=20261218-1",{cache:"no-store"})
+      .then(response=>{if(!response.ok)throw new Error("Preview manifest not published yet");return response.json();})
+      .then(items=>{
+        grid.replaceChildren();
+        if(!items.length)throw new Error("No preview thumbnails were generated.");
         items.forEach(item=>{
-          const {data}=db.storage.from("jb-previews").getPublicUrl(item.storage_path);
-          if(!data?.publicUrl)return;
-          const tile=document.createElement("div");tile.className="preview-tile blurred";
-          let media;
-          if(item.media_type==="video"){
-            media=document.createElement("video");media.muted=true;media.playsInline=true;media.loop=true;media.autoplay=true;media.preload="metadata";media.setAttribute("aria-label","Blurred video preview");
-          }else{
-            media=document.createElement("img");media.alt="Blurred collection photo preview";media.loading="lazy";media.draggable=false;
-          }
-          media.src=data.publicUrl;
-          const label=document.createElement("span");label.textContent=safeLabel(item.title);
-          tile.append(media,label);grid.append(tile);
+          const tile=document.createElement("div");tile.className="preview-tile";
+          const image=document.createElement("img");image.src=item.src;image.alt="Permanently blurred "+item.media_type+" preview";image.loading="lazy";image.draggable=false;
+          const label=document.createElement("span");label.textContent=item.title;
+          tile.append(image,label);grid.append(tile);
         });
         count.textContent=items.length+" BLURRED PREVIEWS";
-      }
-    }catch(error){
-      console.error("Unable to load JB previews",error);
-      grid.replaceChildren();const message=document.createElement("div");message.className="preview-status";message.textContent="The previews couldn't load right now. Please try again shortly.";grid.append(message);
-    }
+      })
+      .catch(error=>{
+        console.error("Unable to load blurred previews",error);
+        grid.replaceChildren();const message=document.createElement("div");message.className="preview-status";message.textContent="The blurred previews are being generated. Please refresh in a few minutes.";grid.append(message);
+      });
   </script>
 </body>
 </html>
