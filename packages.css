@@ -171,3 +171,36 @@ body{background:radial-gradient(ellipse at 50% 8%,#17452d 0%,#071a12 38%,#030806
 .naughty-categories h3{padding:10px 5px 3px;font:1.25rem Anton,sans-serif;color:#ffe8a2;letter-spacing:.08em}
 .naughty-categories p{padding:0 5px 12px;color:#c9d8cb;font-size:.68rem}
 @media(prefers-reduced-motion:reduce){.storefront:before{animation:none}}
+
+/* HOLIDAY LIGHT STRAND — warm, colorful bulbs with dark wire */
+.storefront{border-left:0;border-right:0;box-shadow:0 0 42px rgba(8,80,43,.25)}
+.storefront:before{content:"";position:absolute;z-index:30;pointer-events:none;inset:0;border:0;box-shadow:none;
+background:
+ radial-gradient(ellipse 5px 7px at 50% 50%,#ff334b 0 62%,#8d071e 72%,transparent 78%) 0 0/54px 18px repeat-x,
+ radial-gradient(ellipse 5px 7px at 50% 50%,#4cff88 0 62%,#087b42 72%,transparent 78%) 27px 0/54px 18px repeat-x,
+ radial-gradient(ellipse 5px 7px at 50% 50%,#ffd65a 0 62%,#a76a0b 72%,transparent 78%) 0 100%/54px 18px repeat-x,
+ radial-gradient(ellipse 5px 7px at 50% 50%,#43baff 0 62%,#07568d 72%,transparent 78%) 27px 100%/54px 18px repeat-x,
+ linear-gradient(#15100b,#15100b) 0 0/100% 3px no-repeat,
+ linear-gradient(#15100b,#15100b) 0 100%/100% 3px no-repeat,
+ radial-gradient(ellipse 7px 5px at 50% 50%,#ff334b 0 62%,#8d071e 72%,transparent 78%) 0 0/18px 54px repeat-y,
+ radial-gradient(ellipse 7px 5px at 50% 50%,#4cff88 0 62%,#087b42 72%,transparent 78%) 0 27px/18px 54px repeat-y,
+ radial-gradient(ellipse 7px 5px at 50% 50%,#ffd65a 0 62%,#a76a0b 72%,transparent 78%) 100% 0/18px 54px repeat-y,
+ radial-gradient(ellipse 7px 5px at 50% 50%,#43baff 0 62%,#07568d 72%,transparent 78%) 100% 27px/18px 54px repeat-y,
+ linear-gradient(90deg,#17110b,#17110b) 0 0/3px 100% no-repeat,
+ linear-gradient(90deg,#17110b,#17110b) 100% 0/3px 100% no-repeat;
+filter:drop-shadow(0 0 4px #ffd65a);animation:holidayGlow 2.8s ease-in-out infinite alternate}
+@keyframes holidayGlow{0%,100%{opacity:.92;filter:drop-shadow(0 0 3px #ff334b)}33%{opacity:1;filter:drop-shadow(0 0 7px #4cff88)}66%{opacity:.95;filter:drop-shadow(0 0 6px #43baff)}}
+.hero{background:#06150d;border-bottom:2px solid #d6b34e}
+.exposed-masthead{z-index:2}
+.exposed-masthead h1{font-family:"Anton",sans-serif;letter-spacing:-.025em;text-transform:uppercase;color:#fff0bf;text-shadow:0 4px 0 #8a122d,0 0 24px #e3264e88}
+.exposed-masthead h1 strong{display:block;color:#e51b45;text-shadow:0 4px 0 #710c25,0 0 25px #e51b4588}
+.holiday-kicker{margin:0 auto 10px;color:#f8d77a;font:700 clamp(.65rem,2.7vw,.85rem) "Space Mono",monospace;letter-spacing:.28em;text-shadow:0 0 12px #e51b45}
+.exposed-stamp{background:linear-gradient(100deg,#a40d2d,#e51b45 52%,#087b42);border:1px solid #f6d36b;color:#fff8e5;transform:rotate(-2deg);font-family:"Space Mono",monospace;letter-spacing:.08em}
+.holiday-subline{margin:15px auto 0;color:#f6d36b;font:700 .64rem "Space Mono",monospace;letter-spacing:.19em;text-shadow:0 0 12px #f6d36b55}
+.hero-cta{background:linear-gradient(105deg,#a40d2d,#e51b45 55%,#087b42);border:1px solid #f6d36b;box-shadow:0 0 18px #e51b4566}
+.naughty-list{position:relative}
+.naughty-list:before{content:"🎄  HO HO HO!  •  HE’S ON THE NAUGHTY LIST  •  🎁";display:block;margin:-8px -4px 20px;padding:10px 4px;border-top:1px solid #d6b34e;border-bottom:1px solid #d6b34e;color:#f6d36b;background:#071b10;font:700 .58rem "Space Mono",monospace;letter-spacing:.1em}
+.naughty-list header>p{font-size:.68rem;color:#f6d36b}
+.naughty-list h2{font-size:clamp(2.2rem,9vw,3.2rem);text-shadow:0 3px #760b25}
+.naughty-list h2 em{color:#f22b50}
+@media(prefers-reduced-motion:reduce){.storefront:before{animation:none}}
