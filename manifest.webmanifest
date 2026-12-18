@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "JB's Naughty List",
+  "short_name": "JB Naughty List",
+  "description": "JB's private collections and Daily Feed.",
+  "start_url": "/?homescreen=1",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#031b12",
+  "theme_color": "#063b20",
+  "icons": [
+    {
+      "src": "/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
