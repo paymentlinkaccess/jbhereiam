@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#170006">
+  <meta name="theme-color" content="#063b20">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JB Naughty List">
+  <link rel="manifest" href="/manifest.webmanifest">
   <title>JB's Naughty Collection</title>
   <link rel="icon" type="image/svg+xml" href="christmas-hat.svg?v=1">
   <link rel="apple-touch-icon" href="christmas-hat.svg?v=1">
@@ -13,31 +17,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700;1,800&family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="packages.css?v=20261218-mobile-pro2">
+  <link rel="stylesheet" href="packages.css?v=20261218-holiday-redesign1">
 </head>
 <body>
   <main class="storefront">
-    <section class="message-jb message-jb-top" aria-label="Start a chat with JB">
+    <section class="message-jb message-jb-top" aria-label="Message JB">
+  <div class="message-jb-copy">
+    <span class="message-jb-kicker">WHO'S NAUGHTY OR NICE?</span>
+    <h2>WANT CUSTOM CONTENT?<br>HAVING TROUBLE VIEWING?</h2>
+    <p>Questions, custom requests, or help with access? Chat directly with JB.</p>
+  </div>
   <a href="https://jbhereiam.pages.dev/" class="message-jb-button">
-    <span class="message-jb-chat-icon" aria-hidden="true">✉</span>
-    <strong>MESSAGE JB</strong>
-    <span class="message-jb-arrow" aria-hidden="true">↗</span>
+    <strong>Send JB a Message</strong><span class="message-jb-arrow" aria-hidden="true">↗</span>
   </a>
 </section>
+
     <section class="hero hero-artwork" id="top"><a class="hero-artwork-link" href="#packages" aria-label="Enter JB’s Naughty List gallery"><img src="jb-christmas-hero.png" alt="JB’s Naughty List Christmas collection artwork"></a></section>
 
-    <nav class="mini-nav">
-      <span>▣ &nbsp; PHOTOS</span><i></i>
-      <span>▰ &nbsp; VIDEOS</span><i></i>
-      <span>♦ &nbsp; RECENTLY ADDED</span>
-    </nav>
+
 
     
 
-    <header class="package-heading" id="packages">
-      <h1>UNLOCK THE FILES</h1>
-      <p>PRIVATE COLLECTIONS // ACCESS RESTRICTED</p>
-    </header>
+
 
     
 
@@ -51,6 +52,10 @@
   <span class="pay stripe">stripe</span>
   <span class="pay chime">Chime</span>
 </div></section>
+    <header class="package-heading" id="packages">
+      <h1>PRIVATE COLLECTIONS</h1>
+      <p>ACCESS RESTRICTED • CHOOSE YOUR COLLECTION</p>
+    </header>
 <section id="packageList" class="package-list"></section>
 
     <section class="daily-offer" aria-label="JB Daily Feed subscription"><div class="daily-offer__tag">NEW • MONTHLY MEMBERSHIP</div><h2>Daily Feed</h2><p>ONE SUBSCRIPTION. FRESH PHOTOS &amp; VIDEOS. NEW POSTS AS THEY DROP.</p><div class="daily-offer__price">$19.99 <span>/ MONTH</span></div><a class="daily-offer__button" href="https://buy.stripe.com/00w28r1u58Wk5hAd4m7kc0p" target="_blank" rel="noopener noreferrer">SUBSCRIBE TO THE DAILY FEED →</a><a class="daily-offer__secondary" href="./daily.html">ALREADY A MEMBER? OPEN FEED →</a><small>RECURRING MONTHLY SUBSCRIPTION • SECURE STRIPE CHECKOUT</small></section><div class="checkout-note">SECURE CHECKOUT <b>•</b> INSTANT ACCESS AFTER PURCHASE</div>
@@ -61,7 +66,7 @@
       <span>MOBILE FRIENDLY</span>
     </footer>
   </main>
-  <script src="package-config.js?v=20261002-2"></script>
+  <script src="package-config.js?v=20261218-1"></script>
   <script src="packages-page.js?v=20261002-2"></script><script type="module" src="site-custom.js"></script>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
@@ -75,5 +80,6 @@ const cta=document.querySelector(".hero-cta");if(cta&&s.buttonText)cta.innerHTML
 const {data:items}=await db.from("jb_preview_media").select("*").eq("visible",true).order("sort_order");const grid=document.getElementById("previewGrid");
 (items||[]).forEach(item=>{const {data:url}=db.storage.from("jb-previews").getPublicUrl(item.storage_path);const tile=document.createElement("div");tile.className="preview-tile"+(item.blurred?" blurred":"");const media=document.createElement(item.media_type==="video"?"video":"img");media.src=url.publicUrl;if(item.media_type==="video"){media.muted=true;media.playsInline=true;}else media.alt=item.title||"Preview";const label=document.createElement("span");label.textContent=(item.title||"Preview").replace(/18\s*\+\s*[•·-]?\s*/gi,"").trim()||"Preview";tile.append(media,label);grid.append(tile);});})().catch(e=>console.warn("JB page settings unavailable",e));
 </script>
+<script src="/pwa-install.js?v=20261218-1"></script>
 </body>
 </html>
