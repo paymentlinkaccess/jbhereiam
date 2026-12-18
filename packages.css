@@ -229,3 +229,13 @@ filter:drop-shadow(0 0 4px #ffd65a);animation:holidayGlow 2.8s ease-in-out infin
 .daily-offer h2{font-size:clamp(2.5rem,10vw,4.4rem)}
 .daily-offer__tag,.daily-offer p,.daily-offer__secondary,.daily-offer small{font-family:"DM Sans",sans-serif;font-weight:700;letter-spacing:.1em}
 @media(max-width:430px){.exposed-masthead h1{font-size:clamp(3.3rem,15vw,5.2rem)}}
+
+/* Ornate holiday script inspired by the supplied Christmas type references */
+.holiday-kicker,.holiday-subline,.naughty-list header>p{font-family:"Great Vibes",cursive;font-weight:400;text-transform:none;letter-spacing:0}
+.holiday-kicker{font-size:clamp(2rem,8vw,3rem);line-height:1.12;color:#ffe6a6;text-shadow:0 2px 0 #761128,0 0 18px #e51b4588}
+.holiday-subline{font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.15;color:#f8d778;text-shadow:0 2px 8px #e51b4566}
+.naughty-list header>p{font-size:clamp(1.8rem,7vw,2.4rem);line-height:1.1;color:#f6d36b;text-shadow:0 2px 8px #e51b4555}
+.naughty-list h2 em{font-family:"Great Vibes",cursive;font-size:1.35em;font-weight:400;letter-spacing:0;line-height:1.1;text-transform:none;text-shadow:0 3px 0 #710c25,0 0 18px #e51b4588}
+.exposed-stamp{font-family:"Bowlby One SC",sans-serif}
+.naughty-list:before{font-family:"Great Vibes",cursive;font-size:1.55rem;letter-spacing:.025em;text-transform:none}
+.package-heading h1:before{font-family:"Bowlby One SC",sans-serif}
