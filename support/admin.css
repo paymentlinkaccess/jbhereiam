@@ -55,3 +55,12 @@
  .ownerbar h1{font-size:21px}
  .admin-tools-content .share-link-grid{grid-template-columns:1fr}
 }
+
+.unread-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#35a7ff;box-shadow:0 0 0 3px #35a7ff22;vertical-align:middle}
+.chat-preview{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:#b9c7d9!important}
+.chat-preview b{color:#83c3ff;font-weight:700}
+.media-tools{display:flex;align-items:center;gap:9px;margin-top:10px}
+.media-tools .quiet{border:1px solid #3c5b7c;border-radius:9px;padding:8px 11px;color:#b9dcff;background:#14263a;font-size:11px}
+.message-media{margin-top:8px}
+.message-media img,.message-media video{display:block;max-width:min(100%,420px);max-height:360px;border-radius:10px;object-fit:contain;background:#070b12}
+.message-media img{cursor:zoom-in}
