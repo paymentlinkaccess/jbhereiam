@@ -1650,3 +1650,13 @@ a {
 .lightbox-close,.lightbox-arrow{color:#ffd39a;text-shadow:0 0 10px #ff4b00}
 .gallery-footer{border-top:1px solid #7d290b;background:radial-gradient(ellipse at bottom,rgba(255,70,0,.13),transparent 65%)}
 .gallery-footer-logo{color:#f3d19a;text-shadow:0 0 16px #ff4b00}
+
+/* Home-screen install reminder on unlocked galleries */
+.jb-install-card{position:relative;z-index:5;margin:18px auto 26px;padding:18px 20px;max-width:1100px;border:1px solid rgba(225,190,104,.55);border-radius:16px;background:linear-gradient(135deg,#101b16,#18291f);color:#fff;box-shadow:0 12px 35px rgba(0,0,0,.28)}
+.jb-install-card h2{margin:5px 0 8px;font-size:clamp(20px,4vw,28px);letter-spacing:.04em}
+.jb-install-card p{margin:7px 0;color:#dce8df;line-height:1.5}
+.jb-install-card .jb-install-kicker{color:#e9c779;font-size:11px;font-weight:800;letter-spacing:.16em}
+.jb-install-card .jb-install-warning{margin-top:13px;padding:12px 14px;border-left:4px solid #e8b84f;border-radius:8px;background:rgba(232,184,79,.13);color:#fff4d7;font-size:14px}
+.jb-install-card .jb-install-warning strong{color:#ffd36e}
+.jb-install-card #jbInstallButton{margin-top:12px;min-height:46px;padding:12px 18px;border:0;border-radius:10px;background:linear-gradient(135deg,#e9c779,#bd9142);color:#17120a;font-weight:900;letter-spacing:.04em;cursor:pointer}
+.jb-install-card .jb-install-help{font-size:13px;color:#f2d99f}
