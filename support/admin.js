@@ -25,8 +25,12 @@ async function copyCustomerLink(value,label,button){
     status.textContent="Couldn't copy automatically. URL: "+value;
   }
 }
-document.querySelectorAll("[data-copy-url]").forEach(button=>{
-  button.addEventListener("click",()=>copyCustomerLink(button.dataset.copyUrl,button.textContent.replace(/^COPY\s+/,"").replace(/\s+URL$/,""),button));
+document.querySelectorAll("[data-copy-path]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const url=new URL(button.dataset.copyPath,window.location.origin).href;
+    const label=button.textContent.replace(/^COPY\\s+/,"").replace(/\\s+URL$/,"");
+    copyCustomerLink(url,label,button);
+  });
 });
 
 function show(){ $("login").hidden=true;$("inbox").hidden=false;refresh();loadKeywordRules().catch(e=>console.error(e));}
