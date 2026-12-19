@@ -1660,3 +1660,9 @@ a {
 .jb-install-card .jb-install-warning strong{color:#ffd36e}
 .jb-install-card #jbInstallButton{margin-top:12px;min-height:46px;padding:12px 18px;border:0;border-radius:10px;background:linear-gradient(135deg,#e9c779,#bd9142);color:#17120a;font-weight:900;letter-spacing:.04em;cursor:pointer}
 .jb-install-card .jb-install-help{font-size:13px;color:#f2d99f}
+
+/* Important temporary-redirect and account-recovery notice */
+.jb-access-notice{position:relative;z-index:6;margin:0;padding:13px clamp(16px,4vw,30px);background:linear-gradient(110deg,#3a1018,#24151a);border-bottom:1px solid rgba(232,184,79,.55);color:#fff5e8;text-align:center;font-size:13px;line-height:1.5}
+.jb-access-notice>strong{display:block;margin-bottom:5px;color:#ffd36e;font-size:12px;letter-spacing:.1em}
+.jb-access-notice p{margin:4px auto;max-width:1050px}
+.jb-access-notice p strong{color:#ffd36e}
