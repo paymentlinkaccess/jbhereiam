@@ -27,7 +27,7 @@ async function copyCustomerLink(value,label,button){
 }
 document.querySelectorAll("[data-copy-path]").forEach(button=>{
   button.addEventListener("click",()=>{
-    const url=new URL(button.dataset.copyPath,window.location.origin).href;
+    const url=button.dataset.copyPath;
     const label=button.textContent.replace(/^COPY\s+/,"").replace(/\s+URL$/,"");
     copyCustomerLink(url,label,button);
   });
