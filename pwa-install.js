@@ -21,7 +21,7 @@
     node.className = 'jb-install-card';
     node.id = 'jbInstallCard';
     node.setAttribute('aria-label', 'Add JB to your Home Screen');
-    node.innerHTML = '<div><span class="jb-install-kicker">KEEP THE NAUGHTY LIST CLOSE</span><h2>ADD JB TO YOUR HOME SCREEN</h2><p>Open JB quickly from your phone like an app. Keep your original purchase link too.</p></div><button id="jbInstallButton" type="button">＋ ADD TO HOME SCREEN</button><p class="jb-install-help" id="jbInstallHelp" hidden></p>';
+    node.innerHTML = '<div><span class="jb-install-kicker">IMPORTANT — SAVE YOUR ACCESS</span><h2>ADD JB TO YOUR HOME SCREEN</h2><p>Install JB on your phone so you can return to your unlocked gallery easily.</p><p class="jb-install-warning"><strong>⚠️ PLEASE READ:</strong> If you close this browser WITHOUT adding JB to your Home Screen, you may lose your easy access to this media. Add JB to your Home Screen before closing this page.</p></div><button id="jbInstallButton" type="button">＋ ADD TO HOME SCREEN</button><p class="jb-install-help" id="jbInstallHelp" hidden></p>';
     const anchor = document.querySelector('.gallery-nav, .top, main, .storefront');
     if (anchor) anchor.insertAdjacentElement('afterend', node);
     else document.body.prepend(node);
