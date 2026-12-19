@@ -35,8 +35,8 @@ document.querySelectorAll("[data-copy-path]").forEach(button=>{
 });
 
 function show(){ $("login").hidden=true;$("inbox").hidden=false;refresh();loadKeywordRules().catch(e=>console.error(e));}
-async function refresh(){try{const d=await call(view==="active"?"admin_list":"admin_deleted_list");chats=d.chats||[];$("chatList").innerHTML=chats.length?chats.map(c=>'<button class="chatrow '+(c.id===active?"active":"")+'" data-id="'+c.id+'"><span class="chatrow-top"><strong>'+safe(c.customer_name||c.customer_email||"Customer")+'</strong><time>'+safe(fmtTime(c.last_message_at||c.created_at))+'</time></span><small>'+(c.needs_human?'<span class="flag">NEEDS YOU</span> · ':"")+safe(c.status.toUpperCase())+'</small></button>').join(""):'<p class="fine" style="padding:15px">No conversations yet.</p>';$("chatList").querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>openChat(b.dataset.id)));if(active&&!chats.some(c=>c.id===active)){active=null;$("empty").hidden=false;$("threadBody").hidden=true;}}catch(e){console.error(e);}}
-async function openChat(id){active=id;const c=chats.find(x=>x.id===id);if(!c)return;$("empty").hidden=true;$("threadBody").hidden=false;$("threadName").textContent=c.customer_name||c.customer_email||"Customer";$("threadMeta").textContent=(c.needs_human?"Flagged for owner review · ":"")+(c.status||"open").toUpperCase();$("closeChat").textContent=c.status==="closed"?"Reopen":"Close";$("moveChat").hidden=false;$("moveChat").textContent=view==="active"?"Move to deleted":"Restore to inbox";$("moveChat").classList.toggle("danger",view==="active");const d=await call("admin_messages",{chat_id:id});$("threadMessages").innerHTML=(d.messages||[]).map(m=>'<div class="bubble '+safe(m.sender)+'"><span class="message-meta"><span class="who">'+(m.sender==="customer"?"Customer":"JB")+'</span><time>'+safe(fmtTime(m.created_at))+'</time></span>'+safe(m.content)+'</div>').join("");$("threadMessages").scrollTop=$("threadMessages").scrollHeight;$("chatList").querySelectorAll("[data-id]").forEach(b=>b.classList.toggle("active",b.dataset.id===id));}
+async function refresh(){try{const d=await call(view==="active"?"admin_list":"admin_deleted_list");chats=d.chats||[];$("chatList").innerHTML=chats.length?chats.map(c=>{const m=c.last_message||{};const who=m.sender==="admin"?"You replied":m.sender==="assistant"?"JB replied":m.sender==="customer"?"Customer":"No messages";const snippet=m.media_type?(m.media_type==="image"?"📷 Photo":"🎥 Video"):String(m.content||"").replace(/\s+/g," ").slice(0,92);return '<button class="chatrow '+(c.id===active?"active":"")+'" data-id="'+c.id+'"><span class="chatrow-top"><strong>'+(c.unread?'<span class="unread-dot" aria-label="Unread"></span> ':"")+safe(c.customer_name||c.customer_email||"Customer")+'</strong><time>'+safe(fmtTime(c.last_message_at||c.created_at))+'</time></span><small class="chat-preview"><b>'+who+':</b> '+safe(snippet)+'</small><small>'+(c.needs_human?'<span class="flag">NEEDS YOU</span> · ':"")+safe(c.status.toUpperCase())+'</small></button>';}).join(""):'<p class="fine" style="padding:15px">No conversations yet.</p>';$("chatList").querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>openChat(b.dataset.id)));if(active&&!chats.some(c=>c.id===active)){active=null;$("empty").hidden=false;$("threadBody").hidden=true;}}catch(e){console.error(e);}}
+async function openChat(id){active=id;const c=chats.find(x=>x.id===id);if(!c)return;try{await call("admin_mark_read",{chat_id:id});c.unread=false;}catch(e){console.warn("Could not mark conversation read",e);}$("empty").hidden=true;$("threadBody").hidden=false;$("threadName").textContent=c.customer_name||c.customer_email||"Customer";$("threadMeta").textContent=(c.needs_human?"Flagged for owner review · ":"")+(c.status||"open").toUpperCase();$("closeChat").textContent=c.status==="closed"?"Reopen":"Close";$("moveChat").hidden=false;$("moveChat").textContent=view==="active"?"Move to deleted":"Restore to inbox";$("moveChat").classList.toggle("danger",view==="active");const d=await call("admin_messages",{chat_id:id});$("threadMessages").innerHTML=(d.messages||[]).map(m=>{const media=m.media_url?(m.media_type==="video"?'<video controls playsinline preload="metadata" src="'+safe(m.media_url)+'"></video>':'<a href="'+safe(m.media_url)+'" target="_blank" rel="noopener"><img src="'+safe(m.media_url)+'" alt="Photo attachment"></a>'):"";return '<div class="bubble '+safe(m.sender)+'"><span class="message-meta"><span class="who">'+(m.sender==="customer"?"Customer":m.sender==="admin"?"You":"JB")+'</span><time>'+safe(fmtTime(m.created_at))+'</time></span>'+safe(m.content||"")+(media?'<div class="message-media">'+media+'</div>':"")+'</div>';}).join("");$("threadMessages").scrollTop=$("threadMessages").scrollHeight;$("chatList").querySelectorAll("[data-id]").forEach(b=>b.classList.toggle("active",b.dataset.id===id));}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("ownerEmail").value.trim().toLowerCase(),password=$("ownerPassword").value;if(email!=="blakeallen1232@gmail.com"){$("loginError").textContent="This email is not authorized.";return;}const button=$("loginForm").querySelector("button");button.disabled=true;$("loginError").textContent="Signing in…";try{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;$("ownerPassword").value="";await call("admin_list");$("loginError").textContent="";show();}catch(err){$("loginError").textContent=err.message||"Unable to sign in. Check your email and password.";}finally{button.disabled=false;}});
 
 async function loadKeywordRules(){
@@ -71,6 +71,26 @@ async function enablePush(){
   finally{button.disabled=false;}
 }
 $("enableNotifications").addEventListener("click",enablePush);
+
+
+$("attachMedia").addEventListener("click",()=>$("mediaUpload").click());
+$("mediaUpload").addEventListener("change",async e=>{
+ const file=e.target.files?.[0];if(!file||!active)return;
+ const type=file.type.startsWith("image/")?"image":file.type.startsWith("video/")?"video":"";
+ if(!type){alert("Choose an image or video file.");e.target.value="";return;}
+ if(file.size>50*1024*1024){alert("Files must be 50 MB or smaller.");e.target.value="";return;}
+ const button=$("attachMedia");button.disabled=true;$("mediaStatus").textContent="Uploading…";
+ try{
+  const ext=(file.name.split(".").pop()||"bin").replace(/[^a-z0-9]/gi,"").toLowerCase();
+  const path=active+"/"+crypto.randomUUID()+"."+ext;
+  const {error}=await supabase.storage.from("jb-chat-media").upload(path,file,{contentType:file.type,upsert:false});
+  if(error)throw error;
+  const {data}=supabase.storage.from("jb-chat-media").getPublicUrl(path);
+  await call("admin_send_media",{chat_id:active,media_url:data.publicUrl,media_type:type,media_name:file.name});
+  $("mediaStatus").textContent="Sent.";await refresh();await openChat(active);
+ }catch(err){$("mediaStatus").textContent="Upload failed.";alert(err.message||"Could not upload media.");}
+ finally{button.disabled=false;e.target.value="";}
+});
 
 async function setChatView(next){view=next;active=null;$("empty").hidden=false;$("threadBody").hidden=true;$("activeChatsTab").classList.toggle("selected",view==="active");$("deletedChatsTab").classList.toggle("selected",view==="deleted");$("moveChat").hidden=true;await refresh();}
 $("activeChatsTab").addEventListener("click",()=>setChatView("active"));
