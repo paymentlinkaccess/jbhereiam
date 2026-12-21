@@ -34,6 +34,20 @@
 </section>
 
     <section class="hero hero-artwork" id="top"><a class="hero-artwork-link" href="#packages" aria-label="Enter JB’s Naughty List gallery"><img src="jb-christmas-hero.png" alt="JB’s Naughty List Christmas collection artwork"></a></section>
+    <section id="jbWelcomeVideo" class="jb-welcome-video" hidden aria-label="JB welcome video">
+      <div class="jb-welcome-video__frame">
+        <video id="jbWelcomeVideoPlayer" playsinline autoplay muted loop preload="metadata"></video>
+        <button type="button" id="jbWelcomeSound" class="jb-welcome-video__sound">TAP TO TURN SOUND ON</button>
+        <button type="button" id="jbWelcomeMute" class="jb-welcome-video__mute" hidden>MUTE</button>
+      </div>
+    </section>
+    <style>
+      .jb-welcome-video{margin:16px 12px 18px;padding:10px;border:1px solid #d3b45e;border-radius:8px;background:linear-gradient(180deg,#062b1b,#03160f);box-shadow:0 8px 24px #0007}
+      .jb-welcome-video__frame{position:relative;overflow:hidden;border-radius:5px;background:#000;line-height:0}
+      #jbWelcomeVideoPlayer{display:block;width:100%;max-height:72vh;object-fit:contain;background:#000}
+      .jb-welcome-video__sound,.jb-welcome-video__mute{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);min-height:46px;padding:10px 18px;border:1px solid #f3d47c;border-radius:999px;background:linear-gradient(100deg,#ad0b34,#e51b45 60%,#126b3b);color:#fff;font:900 .82rem/1.2 "DM Sans",sans-serif;letter-spacing:.05em;box-shadow:0 3px 14px #0009;cursor:pointer}
+      .jb-welcome-video__mute{left:auto;right:10px;transform:none;min-height:38px;padding:8px 13px}
+    </style>
 
 
 
@@ -74,6 +88,13 @@
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
 const db=createClient("https://ujgcoezvgdwpjtitesrr.supabase.co","sb_publishable_8nMGDs0JQnnMr3XLlaQgSQ_iZG7AFH0");
 (async()=>{const {data}=await db.from("jb_site_settings").select("settings").eq("id",1).maybeSingle();const s=data?.settings||{};
+const welcomeVideo=document.getElementById("jbWelcomeVideo"),welcomePlayer=document.getElementById("jbWelcomeVideoPlayer"),soundButton=document.getElementById("jbWelcomeSound"),muteButton=document.getElementById("jbWelcomeMute");
+if(welcomeVideo&&welcomePlayer&&s.introVideoUrl){
+  welcomePlayer.src=s.introVideoUrl;welcomeVideo.hidden=false;
+  welcomePlayer.play().catch(()=>{});
+  soundButton.addEventListener("click",async()=>{welcomePlayer.muted=false;try{await welcomePlayer.play();soundButton.hidden=true;muteButton.hidden=false;}catch(e){welcomePlayer.muted=true;}});
+  muteButton.addEventListener("click",()=>{welcomePlayer.muted=true;muteButton.hidden=true;soundButton.hidden=false;});
+}
 const h=document.querySelector(".exposed-masthead h1");if(h&&s.headline)h.textContent=s.headline;
 const intro=document.querySelector(".exposed-masthead .exposed-stamp");if(intro&&s.intro)intro.textContent=s.intro;
 const hero=document.querySelector(".hero img");if(hero&&s.heroImage)hero.src=s.heroImage;
