@@ -2,36 +2,107 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>JB — Website Under Construction</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { min-height: 100%; margin: 0; }
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: #080808;
-      color: #fff;
-      font-family: Arial, Helvetica, sans-serif;
-      text-align: center;
-    }
-    h1 {
-      max-width: 900px;
-      margin: 0;
-      font-size: clamp(2.2rem, 8vw, 5.5rem);
-      line-height: 1.12;
-      font-weight: 800;
-      letter-spacing: -0.045em;
-      text-transform: uppercase;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#063b20">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JB Naughty List">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/pwa-icon.svg">
+  <title>JB's Naughty Collection</title>
+  <link rel="icon" type="image/svg+xml" href="christmas-hat.svg?v=1">
+  <link rel="apple-touch-icon" href="christmas-hat.svg?v=1">
+  <meta name="application-name" content="JB's Naughty Collection">
+  <meta property="og:site_name" content="JB's Naughty Collection">
+  <meta property="og:title" content="JB's Naughty Collection">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700;1,800&family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="packages.css?v=20261218-holiday-redesign1">
 </head>
 <body>
-  <main>
-    <h1>Website Under Construction, Contact JB Directly</h1>
+  <main class="storefront">
+    <section class="message-jb message-jb-top" aria-label="Message JB">
+  <div class="message-jb-copy">
+    <span class="message-jb-kicker">WHO'S NAUGHTY OR NICE?</span>
+    <h2>WANT CUSTOM CONTENT?<br>HAVING TROUBLE VIEWING?</h2>
+    <p>Questions, custom requests, or help with access? Chat directly with JB.</p>
+  </div>
+  <a href="https://jbhereiam.pages.dev/" class="message-jb-button">
+    <strong>Send JB a Message</strong><span class="message-jb-arrow" aria-hidden="true">↗</span>
+  </a>
+</section>
+
+    <section class="hero hero-artwork" id="top"><a class="hero-artwork-link" href="#packages" aria-label="Enter JB’s Naughty List gallery"><img src="jb-christmas-hero.png" alt="JB’s Naughty List Christmas collection artwork"></a></section>
+    <section id="jbWelcomeVideo" class="jb-welcome-video" hidden aria-label="JB welcome video">
+      <div class="jb-welcome-video__frame">
+        <video id="jbWelcomeVideoPlayer" playsinline autoplay muted loop preload="metadata"></video>
+        <button type="button" id="jbWelcomeSound" class="jb-welcome-video__sound">TAP TO TURN SOUND ON</button>
+        <button type="button" id="jbWelcomeMute" class="jb-welcome-video__mute" hidden>MUTE</button>
+      </div>
+    </section>
+    <style>
+      .jb-welcome-video{margin:16px 12px 18px;padding:10px;border:1px solid #d3b45e;border-radius:8px;background:linear-gradient(180deg,#062b1b,#03160f);box-shadow:0 8px 24px #0007}
+      .jb-welcome-video__frame{position:relative;overflow:hidden;border-radius:5px;background:#000;line-height:0}
+      #jbWelcomeVideoPlayer{display:block;width:100%;max-height:72vh;object-fit:contain;background:#000}
+      .jb-welcome-video__sound,.jb-welcome-video__mute{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);min-height:46px;padding:10px 18px;border:1px solid #f3d47c;border-radius:999px;background:linear-gradient(100deg,#ad0b34,#e51b45 60%,#126b3b);color:#fff;font:900 .82rem/1.2 "DM Sans",sans-serif;letter-spacing:.05em;box-shadow:0 3px 14px #0009;cursor:pointer}
+      .jb-welcome-video__mute{left:auto;right:10px;transform:none;min-height:38px;padding:8px 13px}
+    </style>
+
+
+
+    
+
+
+
+    
+
+
+<section id="publicPreviews" class="public-previews"><header><h2>PREVIEWS</h2><p>See a blurred sneak peek of the collection.</p><a class="preview-view-button" href="preview.html">VIEW BLURRED PREVIEWS →</a></header></section>
+
+<section class="payment-methods" aria-label="Accepted payment methods"><h2>Most Major Payments Accepted</h2><div class="payment-logo-row" aria-label="Cash App, Venmo, Apple Pay, PayPal, Stripe and Chime">
+  <span class="pay cashapp"><b class="pay-mark">$</b> Cash App</span>
+  <span class="pay venmo">Venmo</span>
+  <span class="pay apple"><b class="apple-mark">●</b> Pay</span>
+  <span class="pay paypal">PayPal</span>
+  <span class="pay stripe">stripe</span>
+  <span class="pay chime">Chime</span>
+</div></section>
+    <header class="package-heading" id="packages">
+      <h1>PRIVATE COLLECTIONS</h1>
+      <p>ACCESS RESTRICTED • CHOOSE YOUR COLLECTION</p>
+    </header>
+<section id="packageList" class="package-list"></section>
+
+    <section class="daily-offer" aria-label="JB Daily Feed subscription"><div class="daily-offer__tag">NEW • MONTHLY MEMBERSHIP</div><h2>Daily Feed</h2><p>ONE SUBSCRIPTION. FRESH PHOTOS &amp; VIDEOS. NEW POSTS AS THEY DROP.</p><div class="daily-offer__price">$19.99 <span>/ MONTH</span></div><a class="daily-offer__button" href="https://buy.stripe.com/00w28r1u58Wk5hAd4m7kc0p" target="_blank" rel="noopener noreferrer">SUBSCRIBE TO THE DAILY FEED →</a><a class="daily-offer__secondary" href="./daily.html">ALREADY A MEMBER? OPEN FEED →</a><small>RECURRING MONTHLY SUBSCRIPTION • SECURE STRIPE CHECKOUT</small></section><div class="checkout-note">SECURE CHECKOUT <b>•</b> INSTANT ACCESS AFTER PURCHASE</div>
+
+    <footer class="store-footer">
+      <span>SECURE PAYMENT</span><b>•</b>
+      <span>RESTRICTED ACCESS</span><b>•</b>
+      <span>MOBILE FRIENDLY</span>
+    </footer>
   </main>
+  <script src="package-config.js?v=20261218-1"></script>
+  <script src="packages-page.js?v=20261002-2"></script><script type="module" src="site-custom.js"></script>
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+const db=createClient("https://ujgcoezvgdwpjtitesrr.supabase.co","sb_publishable_8nMGDs0JQnnMr3XLlaQgSQ_iZG7AFH0");
+(async()=>{const {data}=await db.from("jb_site_settings").select("settings").eq("id",1).maybeSingle();const s=data?.settings||{};
+const welcomeVideo=document.getElementById("jbWelcomeVideo"),welcomePlayer=document.getElementById("jbWelcomeVideoPlayer"),soundButton=document.getElementById("jbWelcomeSound"),muteButton=document.getElementById("jbWelcomeMute");
+if(welcomeVideo&&welcomePlayer&&s.introVideoUrl){
+  welcomePlayer.src=s.introVideoUrl;welcomeVideo.hidden=false;
+  welcomePlayer.play().catch(()=>{});
+  soundButton.addEventListener("click",async()=>{welcomePlayer.muted=false;try{await welcomePlayer.play();soundButton.hidden=true;muteButton.hidden=false;}catch(e){welcomePlayer.muted=true;}});
+  muteButton.addEventListener("click",()=>{welcomePlayer.muted=true;muteButton.hidden=true;soundButton.hidden=false;});
+}
+const h=document.querySelector(".exposed-masthead h1");if(h&&s.headline)h.textContent=s.headline;
+const intro=document.querySelector(".exposed-masthead .exposed-stamp");if(intro&&s.intro)intro.textContent=s.intro;
+const hero=document.querySelector(".hero img");if(hero&&s.heroImage)hero.src=s.heroImage;
+const bgVideo=document.getElementById("heroBackgroundVideo");if(bgVideo&&s.backgroundVideoUrl){const source=document.createElement("source");source.src=s.backgroundVideoUrl;source.type="video/mp4";bgVideo.append(source);bgVideo.load();bgVideo.play().catch(()=>{});}
+const cta=document.querySelector(".hero-cta");if(cta&&s.buttonText)cta.innerHTML=s.buttonText+' <span>↓</span>';
+const {data:items}=await db.from("jb_preview_media").select("*").eq("visible",true).order("sort_order");const grid=document.getElementById("previewGrid");
+(items||[]).forEach(item=>{const {data:url}=db.storage.from("jb-previews").getPublicUrl(item.storage_path);const tile=document.createElement("div");tile.className="preview-tile"+(item.blurred?" blurred":"");const media=document.createElement(item.media_type==="video"?"video":"img");media.src=url.publicUrl;if(item.media_type==="video"){media.muted=true;media.playsInline=true;}else media.alt=item.title||"Preview";const label=document.createElement("span");label.textContent=(item.title||"Preview").replace(/18\s*\+\s*[•·-]?\s*/gi,"").trim()||"Preview";tile.append(media,label);grid.append(tile);});})().catch(e=>console.warn("JB page settings unavailable",e));
+</script>
+<script src="/pwa-install.js?v=20261218-1"></script>
 </body>
 </html>
